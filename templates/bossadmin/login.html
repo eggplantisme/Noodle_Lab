@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boss login · Noodle Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+<body>
+  <main>
+    <div class="shell" style="max-width:420px;padding:3rem 0;">
+      <div class="panel">
+        <h1 class="panel__title" style="margin-bottom:0.35rem;">Boss admin</h1>
+        <p class="panel__sub">Sign in to manage reservations and orders.</p>
+        {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <form method="post" action="{% url 'bossadmin:login_submit' %}">
+          {% csrf_token %}
+          <div class="checkout-field">
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" class="input" required autocomplete="username" value="{{ username_value|default:'' }}">
+          </div>
+          <div class="checkout-field">
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password" class="input" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%;margin-top:0.5rem;">Sign in</button>
+        </form>
+        <p style="margin:1.25rem 0 0;font-size:0.8rem;color:var(--ink-muted);">
+          <a href="{% url 'home' %}">← Back to site</a>
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

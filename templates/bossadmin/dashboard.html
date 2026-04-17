@@ -1,0 +1,50 @@
+{% extends "bossadmin/staff_base.html" %}
+{% block title %}Dashboard · Boss{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="panel__title">Dashboard</h1>
+  <p class="panel__sub">Quick overview — use the nav for full lists.</p>
+  <div class="card-grid" style="margin-top:1rem;">
+    <a class="card" href="{% url 'bossadmin:reservations' %}?status=pending" style="text-decoration:none;color:inherit;">
+      <span class="tag">Action</span>
+      <h3 style="margin:0.5rem 0 0;font-size:2rem;">{{ pending_reservations }}</h3>
+      <p style="margin:0.25rem 0 0;">Pending reservations</p>
+    </a>
+    <a class="card" href="{% url 'bossadmin:orders' %}" style="text-decoration:none;color:inherit;">
+      <span class="tag">Shop</span>
+      <h3 style="margin:0.5rem 0 0;">Orders</h3>
+      <p style="margin:0.25rem 0 0;">View and open every order</p>
+    </a>
+  </div>
+</div>
+
+{% if recent_orders %}
+<div class="panel" style="margin-top:1.5rem;">
+  <h2 style="margin:0 0 1rem;font-size:1.15rem;">Recent orders</h2>
+  <div class="boss-table-wrap">
+    <table class="boss-table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Email</th>
+          <th>Fulfillment</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in recent_orders %}
+        <tr>
+          <td class="mono">{{ o.created_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ o.email }}</td>
+          <td>{{ o.get_fulfillment_display }}</td>
+          <td class="price">€ {{ o.total_eur|floatformat:2 }}</td>
+          <td><a href="{% url 'bossadmin:order_detail' o.pk %}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

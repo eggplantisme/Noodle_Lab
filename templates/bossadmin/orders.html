@@ -1,0 +1,39 @@
+{% extends "bossadmin/staff_base.html" %}
+{% block title %}Orders · Boss{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="panel__title">Orders</h1>
+  <p class="panel__sub">All shop orders with contact and fulfillment details.</p>
+
+  <div class="boss-table-wrap">
+    <table class="boss-table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Fulfillment</th>
+          <th>Payment</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="mono">{{ o.created_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ o.email }}</td>
+          <td class="mono">{% if o.phone %}{{ o.phone }}{% else %}—{% endif %}</td>
+          <td>{{ o.get_fulfillment_display }}</td>
+          <td>{{ o.get_payment_method_display }}</td>
+          <td class="price">€ {{ o.total_eur|floatformat:2 }}</td>
+          <td><a href="{% url 'bossadmin:order_detail' o.pk %}">Open</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="color:var(--ink-muted);">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

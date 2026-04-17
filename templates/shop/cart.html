@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Basket · Noodle Lab{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="panel__title">Basket</h1>
+  <p class="panel__sub">Review your items, then complete checkout. We will confirm by email.</p>
+
+  {% if not lines %}
+  <p style="color:var(--ink-muted);">Your basket is empty.</p>
+  <a class="btn btn--primary" href="{% url 'shop:list' %}">Browse shop</a>
+  {% else %}
+  {% for product, qty, subtotal in lines %}
+  <div class="table-row">
+    <div>
+      <p style="margin:0;font-weight:600;">{{ product.name }}</p>
+      <p class="mono" style="margin:0.25rem 0 0;font-size:0.85rem;color:var(--ink-muted);">
+        € {{ product.price_eur|floatformat:2 }} × {{ qty }}
+      </p>
+    </div>
+    <form method="post" action="{% url 'shop:update_line' product.pk %}" style="display:flex;align-items:center;gap:0.5rem;">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="{{ qty }}" min="0" max="99" class="input" style="width:72px;padding:0.4rem 0.5rem;">
+      <button type="submit" class="btn btn--ghost">Update</button>
+    </form>
+    <div class="price">€ {{ subtotal|floatformat:2 }}</div>
+  </div>
+  {% endfor %}
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+    <span style="font-weight:600;">Total</span>
+    <span class="price" style="font-size:1.25rem;">€ {{ total|floatformat:2 }}</span>
+  </div>
+
+  <form id="checkout-form" method="post" action="{% url 'shop:checkout' %}" class="checkout-divider" novalidate>
+    {% csrf_token %}
+    <h2>Checkout details</h2>
+    <p>Contact and fulfillment — required before we can process your order.</p>
+
+    {% if checkout_form.non_field_errors %}
+    <div class="nonfield">{{ checkout_form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="form-grid">
+      <div class="checkout-field">
+        <label for="id_email">Email</label>
+        {{ checkout_form.email }}
+        {{ checkout_form.email.errors }}
+      </div>
+      <div class="checkout-field">
+        <label for="id_phone">Phone <span style="font-weight:400;color:var(--ink-muted);">(optional)</span></label>
+        {{ checkout_form.phone }}
+        {{ checkout_form.phone.errors }}
+      </div>
+      <div class="checkout-field">
+        <label for="id_payment_method">Payment method</label>
+        {{ checkout_form.payment_method }}
+        {{ checkout_form.payment_method.errors }}
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Pickup or delivery</legend>
+      {{ checkout_form.fulfillment }}
+      {{ checkout_form.fulfillment.errors }}
+    </fieldset>
+
+    <div class="checkout-field">
+      <label for="id_delivery_address">Delivery address</label>
+      <p style="font-size:0.75rem;color:var(--ink-muted);margin:0 0 0.35rem;">Required for delivery. For pickup at the restaurant, you can leave this blank.</p>
+      {{ checkout_form.delivery_address }}
+      {{ checkout_form.delivery_address.errors }}
+    </div>
+
+    <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+      <button type="submit" class="btn btn--primary">Submit order</button>
+      <a class="btn btn--ghost" href="{% url 'shop:list' %}">Keep shopping</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

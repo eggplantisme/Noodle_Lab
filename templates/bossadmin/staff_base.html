@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Boss · Noodle Lab{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="{% url 'bossadmin:dashboard' %}">
+        <span class="brand__mark">B</span>
+        <span>Boss admin</span>
+      </a>
+      <nav class="nav" aria-label="Boss">
+        <a href="{% url 'bossadmin:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="is-active"{% endif %}>Dashboard</a>
+        <a href="{% url 'bossadmin:reservations' %}" {% if request.resolver_match.url_name == 'reservations' or request.resolver_match.url_name == 'reservation_confirm' or request.resolver_match.url_name == 'reservation_decline' %}class="is-active"{% endif %}>Reservations</a>
+        <a href="{% url 'bossadmin:orders' %}" {% if request.resolver_match.url_name == 'orders' or request.resolver_match.url_name == 'order_detail' %}class="is-active"{% endif %}>Orders</a>
+        <form method="post" action="{% url 'bossadmin:logout' %}" style="display:inline;margin:0;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--ghost" style="padding:0.45rem 0.85rem;font-size:0.85rem;border-radius:999px;">Log out</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="shell">
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <p class="mono" style="opacity:0.85;">Noodle Lab · Boss panel</p>
+    </div>
+  </footer>
+</body>
+</html>

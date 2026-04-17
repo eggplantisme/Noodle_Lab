@@ -1,0 +1,33 @@
+{% extends "bossadmin/staff_base.html" %}
+{% block title %}Order {{ order.id }} · Boss{% endblock %}
+{% block content %}
+<div class="panel">
+  <p class="mono" style="margin:0 0 0.5rem;font-size:0.8rem;color:var(--ink-muted);"><a href="{% url 'bossadmin:orders' %}">← All orders</a></p>
+  <h1 class="panel__title">Order <span class="mono">{{ order.id }}</span></h1>
+  <p class="panel__sub">{{ order.created_at|date:"Y-m-d H:i" }}</p>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <p style="margin:0 0 0.35rem;"><strong>{{ order.email }}</strong></p>
+    {% if order.phone %}<p style="margin:0;color:var(--ink-muted);" class="mono">{{ order.phone }}</p>{% endif %}
+    <p style="margin:0.75rem 0 0;">{{ order.get_fulfillment_display }}</p>
+    {% if order.fulfillment == 'delivery' and order.delivery_address %}
+    <p style="margin:0.5rem 0 0;white-space:pre-line;font-size:0.9rem;">{{ order.delivery_address }}</p>
+    {% endif %}
+    <p style="margin:0.75rem 0 0;font-size:0.9rem;color:var(--ink-muted);">Payment: {{ order.get_payment_method_display }}</p>
+  </div>
+
+  <h2 style="font-size:1rem;margin:0 0 0.75rem;">Lines</h2>
+  <ul style="list-style:none;padding:0;margin:0;">
+    {% for line in order.lines.all %}
+    <li class="table-row" style="margin-bottom:0.5rem;padding:0.85rem 1rem;display:flex;justify-content:space-between;gap:1rem;">
+      <span>{{ line.quantity }}× {{ line.product.name }}</span>
+      <span class="price">€ {{ line.line_total_eur|floatformat:2 }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <div style="display:flex;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);">
+    <span style="font-weight:600;">Total</span>
+    <span class="price" style="font-size:1.2rem;">€ {{ order.total_eur|floatformat:2 }}</span>
+  </div>
+</div>
+{% endblock %}

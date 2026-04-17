@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Noodle Lab · Eindhoven{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="hero__eyebrow">Eindhoven · Experimental noodles</p>
+    <h1>Warm bowls. Precise craft. A lab for flavor.</h1>
+    <p class="hero__lead">
+      Noodle Lab is a cozy workshop-kitchen where slow broths, springy noodles, and small-batch toppings come together.
+      Book a table, or take home kits and merch from our shop.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
+      <a class="btn btn--ghost" href="{% url 'shop:list' %}">Browse the shop</a>
+    </div>
+  </div>
+  <div class="hero__panel">
+    <span class="tag">Today at the lab</span>
+    <p style="margin:0;color:var(--ink-muted);font-size:0.95rem;">
+      We run timed seating during peak hours so every bowl leaves the pass at its best. Reserve ahead — walk-ins when space allows.
+    </p>
+    <div class="hero__stat">
+      <strong>Open weekly</strong>
+      Tue–Sun · 12:00–20:00 · Eindhoven city center
+    </div>
+    <div class="hero__stat">
+      <strong>Lab notes</strong>
+      Vegetarian broths rotating weekly · allergy-aware kitchen (ask us)
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div>
+      <h2>Three reasons to visit</h2>
+      <p>Designed to feel like a workshop — copper tones, soft light, and honest food.</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <article class="card">
+      <span class="tag">Broth</span>
+      <h3>Low &amp; slow</h3>
+      <p>Long simmers, tasting logs, and careful skimming — the same patience you would use in a test kitchen.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Noodles</span>
+      <h3>Spring &amp; bite</h3>
+      <p>Fresh batches through the day. We chase texture as much as taste — al dente, never mushy.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Shop</span>
+      <h3>Take the lab home</h3>
+      <p>Chili oils, noodle kits, and limited drops — built for curious cooks and hungry neighbors.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Reserve · Noodle Lab{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="panel__title">Table reservation</h1>
+  <p class="panel__sub">Pick a date and arrival window. Pending requests expire 15 minutes after slot start if not confirmed — same policy as our reference booking flow.</p>
+
+  <form method="post" novalidate id="reserve-form">
+    {% csrf_token %}
+    {{ form.time }}
+
+    <div class="form-grid">
+      <div>
+        <label for="id_name">Name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+      </div>
+      <div>
+        <label for="id_tel">Phone</label>
+        {{ form.tel }}
+        {{ form.tel.errors }}
+      </div>
+      <div>
+        <label for="id_date">Date</label>
+        {{ form.date }}
+        {{ form.date.errors }}
+      </div>
+      <div>
+        <label for="id_guests">Guests</label>
+        {{ form.guests }}
+        {{ form.guests.errors }}
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="nonfield">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div style="margin-top:1.5rem;">
+      <label>Arrival time</label>
+      <p class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin:0 0 0.75rem;">
+        Max {{ max_seats }} seats per slot across all bookings · live availability
+      </p>
+      <div class="slot-grid" role="group" aria-label="Time slots">
+        {% for s in slots %}
+        <button type="button" class="slot-btn{% if s.selected %} is-selected{% endif %}"
+          {% if s.full %}disabled{% endif %}
+          data-slot="{{ s.value }}"
+          aria-pressed="{% if s.selected %}true{% else %}false{% endif %}">
+          <span class="slot-btn__time">{{ s.label }}</span>
+          <span class="slot-btn__meta {% if s.passed or s.full %}slot-btn__meta--bad{% elif s.limited %}slot-btn__meta--warn{% else %}slot-btn__meta--ok{% endif %}">
+            {% if s.passed %}Closed{% elif s.full %}Full{% else %}{{ s.remaining }} left{% endif %}
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+      {{ form.time.errors }}
+    </div>
+
+    <div class="callout" style="margin-top:1.5rem;">
+      <div>
+        <strong>Request policy</strong><br>
+        We confirm pending requests from the restaurant. Unconfirmed requests automatically expire 15 minutes after the slot start time.
+      </div>
+    </div>
+
+    <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+      <button type="submit" class="btn btn--primary">Submit request</button>
+      <a class="btn btn--ghost" href="{% url 'reservations:status' %}">Check booking status</a>
+    </div>
+  </form>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('reserve-form');
+  if (!form) return;
+  var hidden = form.querySelector('input[name="time"]');
+  var dateInput = form.querySelector('[name="date"]');
+  form.querySelectorAll('.slot-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      hidden.value = btn.getAttribute('data-slot');
+      form.querySelectorAll('.slot-btn').forEach(function (b) {
+        b.classList.remove('is-selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-selected');
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+  if (dateInput) {
+    dateInput.addEventListener('change', function () {
+      var u = new URL(window.location.href);
+      u.searchParams.set('date', dateInput.value);
+      window.location.href = u.toString();
+    });
+  }
+})();
+</script>
+{% endblock %}

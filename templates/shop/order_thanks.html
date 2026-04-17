@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Order received · Noodle Lab{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:640px;margin:0 auto;">
+  <span class="tag">Order received</span>
+  <h1 class="panel__title" style="margin-top:0.75rem;">Thank you</h1>
+  <p class="panel__sub">Reference <span class="mono">{{ order.id }}</span> — we will email you at <strong>{{ order.email }}</strong> to confirm payment and timing.</p>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <p style="margin:0 0 0.5rem;font-size:0.8rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Fulfillment</p>
+    <p style="margin:0;">{{ order.get_fulfillment_display }}</p>
+    {% if order.fulfillment == "delivery" and order.delivery_address %}
+    <p style="margin:0.75rem 0 0;font-size:0.9rem;color:var(--ink-muted);white-space:pre-line;">{{ order.delivery_address }}</p>
+    {% endif %}
+    <p style="margin:0.75rem 0 0;font-size:0.8rem;color:var(--ink-muted);">Payment: {{ order.get_payment_method_display }}</p>
+    {% if order.phone %}
+    <p style="margin:0.35rem 0 0;font-size:0.8rem;color:var(--ink-muted);">Phone: {{ order.phone }}</p>
+    {% endif %}
+  </div>
+
+  <h2 style="font-size:1rem;margin:0 0 0.75rem;">Items</h2>
+  <ul style="list-style:none;padding:0;margin:0;">
+    {% for line in order.lines.all %}
+    <li class="table-row" style="margin-bottom:0.5rem;padding:0.85rem 1rem;">
+      <span style="font-weight:600;">{{ line.quantity }}× {{ line.product.name }}</span>
+      <span class="price">€ {{ line.line_total_eur|floatformat:2 }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <div style="display:flex;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);">
+    <span style="font-weight:600;">Total</span>
+    <span class="price" style="font-size:1.2rem;">€ {{ order.total_eur|floatformat:2 }}</span>
+  </div>
+
+  <p style="margin-top:1.75rem;">
+    <a href="{% url 'shop:list' %}">← Back to shop</a>
+  </p>
+</div>
+{% endblock %}

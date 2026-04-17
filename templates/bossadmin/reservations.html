@@ -1,0 +1,60 @@
+{% extends "bossadmin/staff_base.html" %}
+{% block title %}Reservations · Boss{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="panel__title">Reservations</h1>
+  <p class="panel__sub">Confirm or decline pending requests. Other statuses are read-only here.</p>
+
+  <div style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+    <span style="font-size:0.85rem;color:var(--ink-muted);">Filter:</span>
+    <a class="btn btn--ghost" style="padding:0.35rem 0.75rem;font-size:0.8rem;" href="{% url 'bossadmin:reservations' %}">All</a>
+    {% for value, label in status_choices %}
+    <a class="btn btn--ghost" style="padding:0.35rem 0.75rem;font-size:0.8rem;{% if status_filter == value %}border-color:var(--accent);color:var(--accent);{% endif %}" href="{% url 'bossadmin:reservations' %}?status={{ value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="boss-table-wrap">
+    <table class="boss-table">
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Date / time</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Guests</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td><span class="badge {% if r.status == 'pending' %}badge--pending{% elif r.status == 'confirmed' %}badge--confirmed{% elif r.status == 'seated' %}badge--seated{% else %}badge--cancelled{% endif %}">{{ r.get_status_display }}</span></td>
+          <td class="mono">{{ r.date }} {{ r.time|time:"H:i" }}</td>
+          <td>{{ r.name }}</td>
+          <td class="mono">{{ r.tel }}</td>
+          <td>{{ r.guests }}</td>
+          <td class="mono">{{ r.created_at|date:"Y-m-d H:i" }}</td>
+          <td>
+            {% if r.status == 'pending' %}
+            <form method="post" action="{% url 'bossadmin:reservation_confirm' r.pk %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--primary" style="padding:0.35rem 0.65rem;font-size:0.75rem;">Confirm</button>
+            </form>
+            <form method="post" action="{% url 'bossadmin:reservation_decline' r.pk %}" style="display:inline;margin-left:0.25rem;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--ghost" style="padding:0.35rem 0.65rem;font-size:0.75rem;color:var(--danger);border-color:rgba(232,90,90,0.35);">Decline</button>
+            </form>
+            {% else %}
+            <span style="color:var(--ink-muted);font-size:0.8rem;">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="color:var(--ink-muted);">No reservations match this filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
