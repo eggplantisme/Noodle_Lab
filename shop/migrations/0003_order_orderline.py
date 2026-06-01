@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
                 ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
                 ('email', models.EmailField(max_length=254)),
                 ('phone', models.CharField(blank=True, max_length=40)),
-                ('fulfillment', models.CharField(choices=[('pickup', 'Pickup at Noodle Lab'), ('delivery', 'Delivery')], max_length=20)),
+                ('fulfillment', models.CharField(choices=[('pickup', 'Pickup at QinChuan'), ('delivery', 'Delivery')], max_length=20)),
                 ('delivery_address', models.TextField(blank=True)),
                 ('payment_method', models.CharField(choices=[('cash', 'Cash'), ('card', 'Card (in person)'), ('ideal', 'iDEAL (we send a link)'), ('other', 'Other — we will contact you')], max_length=20)),
                 ('total_cents', models.PositiveIntegerField()),

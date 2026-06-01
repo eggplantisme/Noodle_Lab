@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
 
-admin.site.site_header = "Noodle Lab"
-admin.site.site_title = "Noodle Lab"
+admin.site.site_header = "QinChuan"
+admin.site.site_title = "QinChuan"
 
 urlpatterns = [
     path("admin/", admin.site.urls),

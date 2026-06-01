@@ -5,7 +5,7 @@ import sys
 
 
 def main():
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "noodle_lab.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "qinchuan.settings")
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

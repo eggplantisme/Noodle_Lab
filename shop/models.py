@@ -24,7 +24,7 @@ class Product(models.Model):
 
 class Order(models.Model):
     class Fulfillment(models.TextChoices):
-        PICKUP = "pickup", "Pickup at Noodle Lab"
+        PICKUP = "pickup", "Pickup at QinChuan"
         DELIVERY = "delivery", "Delivery"
 
     class PaymentMethod(models.TextChoices):

@@ -4,18 +4,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Noodle Lab · Eindhoven{% endblock %}</title>
+  <title>{% block title %}QinChuan · Eindhoven{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+  <link rel="stylesheet" href="{% static 'css/qinchuan.css' %}">
 </head>
 <body>
   <header class="site-header">
     <div class="shell site-header__inner">
       <a class="brand" href="{% url 'home' %}">
-        <span class="brand__mark">NL</span>
-        <span>Noodle Lab</span>
+        <span class="brand__mark">QC</span>
+        <span>QinChuan</span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="is-active"{% endif %}>Home</a>
@@ -44,8 +44,8 @@
   </main>
   <footer class="site-footer">
     <div class="shell">
-      <p>Noodle Lab · Eindhoven · Craft noodles &amp; experiments in flavor</p>
-      <p class="mono" style="margin-top:0.5rem;opacity:0.85;">LAB-01 · {% now "Y" %}</p>
+      <p>QinChuan · Eindhoven · Handcrafted noodles &amp; bold regional flavor</p>
+      <p class="mono" style="margin-top:0.5rem;opacity:0.85;">QC-01 · {% now "Y" %}</p>
     </div>
   </footer>
 </body>

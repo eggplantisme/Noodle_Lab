@@ -6,7 +6,7 @@ def seed(apps, schema_editor):
     rows = [
         ("Shoyu clarity kit", "shoyu-clarity-kit", "Soy–chicken blend, noodles for two, aroma oil.", 1895, 1),
         ("Miso experiment set", "miso-experiment-set", "White miso base, corn butter option, spring onion pack.", 1995, 2),
-        ("Lab chili crunch", "lab-chili-crunch", "Small batch, warm heat, toasted garlic notes.", 895, 3),
+        ("QinChuan chili crunch", "qinchuan-chili-crunch", "Small batch, warm heat, toasted garlic notes.", 895, 3),
         ("Soft egg pack (4)", "soft-egg-pack", "Soy-marinated eggs — ready to halve and serve.", 650, 4),
     ]
     for name, slug, desc, cents, order in rows:
@@ -28,7 +28,7 @@ def unseed(apps, schema_editor):
         slug__in=[
             "shoyu-clarity-kit",
             "miso-experiment-set",
-            "lab-chili-crunch",
+            "qinchuan-chili-crunch",
             "soft-egg-pack",
         ]
     ).delete()

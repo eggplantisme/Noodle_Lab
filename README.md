@@ -1,2 +1,2 @@
-# Noodle_Lab
-A restaurant website for noodle lab
+# QinChuan
+A restaurant website for QinChuan.
