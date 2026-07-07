@@ -19,9 +19,6 @@
   --header-line: rgba(42, 31, 22, 0.1);
   --header-accent-soft: rgba(232, 145, 58, 0.14);
   --header-shadow: 0 1px 0 rgba(42, 31, 22, 0.05);
-  --noodle-opacity: 0.78;
-  --bowl-arc-height: clamp(104px, 11vh, 136px);
-  --header-h: calc(1.7rem + 40px);
 }
 
 /* Night — cozy dark dining room */
@@ -42,7 +39,6 @@
   --msg-error-fg: #ffb4b4;
   --msg-warning-fg: #ffe9a8;
   --badge-seated-fg: #9dc4ff;
-  --noodle-opacity: 0.23;
 }
 
 [data-theme="night"] body {
@@ -66,7 +62,6 @@
   --msg-error-fg: #8f2e2e;
   --msg-warning-fg: #6b4f12;
   --badge-seated-fg: #2a5a9e;
-  --noodle-opacity: 0.82;
 }
 
 [data-theme="day"] body {
@@ -163,6 +158,17 @@ a:hover {
   width: auto;
   display: block;
   border-radius: 10px;
+}
+
+.brand__wordmark {
+  display: block;
+  height: clamp(22px, 3.2vw, 28px);
+  width: auto;
+  max-width: min(46vw, 210px);
+}
+
+.brand:hover .brand__wordmark {
+  opacity: 0.88;
 }
 
 .nav {
@@ -681,7 +687,7 @@ textarea.input {
 
 .site-footer {
   border-top: 1px solid var(--line);
-  padding: 2rem 0 calc(2rem + var(--bowl-arc-height));
+  padding: 2rem 0;
   color: var(--ink-muted);
   font-size: 0.85rem;
   text-align: center;
@@ -799,158 +805,8 @@ textarea.input {
   background: rgba(232, 145, 58, 0.06);
 }
 
-/* Decorative background: noodle from header to page bottom + bowl arc */
+/* Decorative background: noodle + bowl (disabled — see templates/base.html)
 .page-bg-decor {
-  position: absolute;
-  top: var(--header-h);
-  left: 0;
-  right: 0;
-  bottom: 0;
-  overflow: visible;
-  z-index: 0;
-  pointer-events: none;
+  ...
 }
-
-.page-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 2;
-}
-
-.page-bg__bowl {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: var(--bowl-arc-height);
-  overflow: hidden;
-  clip-path: inset(-12px 0 0 0);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.page-bg__bowl-rim {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 100%;
-  aspect-ratio: 4.2 / 1;
-  transform: translate(-50%, 82%);
-  border-radius: 50%;
-  background: #1c2d4a;
-  padding: clamp(5px, 0.85vw, 9px);
-  box-shadow:
-    0 -3px 16px rgba(0, 0, 0, 0.18),
-    inset 0 2px 4px rgba(255, 255, 255, 0.06);
-  overflow: visible;
-}
-
-.page-bg__bowl-rim__opening {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #faf6f0 0%, #f3ebe2 100%);
-  box-shadow:
-    inset 0 0 0 clamp(2px, 0.28vw, 3px) #1c2d4a,
-    inset 0 0 0 clamp(4px, 0.55vw, 6px) #c9a227,
-    inset 0 clamp(8px, 1.4vw, 14px) clamp(18px, 2.8vw, 28px) rgba(28, 45, 74, 0.07);
-  overflow: visible;
-}
-
-.page-bg__bowl-brand-img {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: min(26vw, 176px);
-  height: auto;
-  transform: translateX(-50%);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.page-bg__bowl-rim::after {
-  content: "";
-  position: absolute;
-  inset: clamp(-4px, -0.75vw, -7px);
-  border-radius: 50%;
-  border: clamp(2px, 0.45vw, 4px) solid #1c2d4a;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-body > header,
-body > main,
-body > footer {
-  position: relative;
-  z-index: 2;
-}
-
-.page-bg__noodle-wrap {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 90%;
-  transform: translateX(-50%);
-  transform-origin: top center;
-  animation: noodle-sway 9s ease-in-out infinite;
-  z-index: 1;
-}
-
-.page-bg__noodle {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: var(--noodle-opacity);
-  filter: drop-shadow(0 0 8px rgba(255, 252, 245, 0.12));
-}
-
-.page-bg__noodle-highlight {
-  mix-blend-mode: soft-light;
-  animation: noodle-shimmer 5s ease-in-out infinite;
-}
-
-@keyframes noodle-sway {
-  0%, 100% {
-    transform: translateX(-50%) skewX(-0.4deg);
-  }
-  50% {
-    transform: translateX(-50%) skewX(0.4deg);
-  }
-}
-
-@keyframes noodle-shimmer {
-  0%, 100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --bowl-arc-height: clamp(88px, 10vh, 112px);
-  }
-
-  .page-bg__bowl-brand-img {
-    width: min(38vw, 152px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-bg__noodle-wrap,
-  .page-bg__noodle-highlight {
-    animation: none;
-  }
-
-  .page-bg__noodle-wrap {
-    transform: translateX(-50%);
-  }
-}
+*/

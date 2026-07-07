@@ -24,8 +24,14 @@
   <header class="site-header">
     <div class="shell site-header__inner">
       <a class="brand" href="{% url 'home' %}">
-        <img class="brand__logo" src="{% static 'logo/Logo_QinChuan.svg' %}" alt="QinChuan" width="48" height="38">
-        <span>QinChuan</span>
+        <img class="brand__logo" src="{% static 'logo/Logo_QinChuan.svg' %}" alt="" width="48" height="38">
+        <img
+          class="brand__wordmark"
+          src="{% static 'images/qinchuan-rim-brand.png' %}"
+          alt="Qin Chuan"
+          width="480"
+          height="54"
+        >
       </a>
       <nav class="nav" aria-label="Main">
         <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="is-active"{% endif %}>Home</a>
@@ -44,42 +50,11 @@
       </nav>
     </div>
   </header>
+  {% comment %} Decorative noodle + bowl background (disabled)
   <div class="page-bg-decor" aria-hidden="true">
-    <div class="page-bg__bowl">
-      <div class="page-bg__bowl-rim">
-        <div class="page-bg__bowl-rim__opening"></div>
-      </div>
-    </div>
-    <div class="page-bg">
-      <div class="page-bg__noodle-wrap">
-        <svg class="page-bg__noodle" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="noodle-fill" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e8e4d8"/>
-              <stop offset="22%" stop-color="#f7f4ec"/>
-              <stop offset="50%" stop-color="#fffdf8"/>
-              <stop offset="78%" stop-color="#f5f2ea"/>
-              <stop offset="100%" stop-color="#ddd8cc"/>
-            </linearGradient>
-            <linearGradient id="noodle-shine" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
-              <stop offset="40%" stop-color="rgba(255,255,255,0.05)"/>
-              <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
-            </linearGradient>
-          </defs>
-          <path class="page-bg__noodle-body" fill="url(#noodle-fill)" d="M 52 0 C 68 120 42 240 58 360 C 74 480 46 600 62 720 C 78 840 50 920 56 1000 L 944 1000 C 950 920 922 840 938 720 C 954 600 926 480 942 360 C 958 240 932 120 948 0 Z"/>
-          <path class="page-bg__noodle-highlight" fill="url(#noodle-shine)" d="M 52 0 C 68 120 42 240 58 360 C 74 480 46 600 62 720 C 78 840 50 920 56 1000 L 944 1000 C 950 920 922 840 938 720 C 954 600 926 480 942 360 C 958 240 932 120 948 0 Z"/>
-        </svg>
-      </div>
-    </div>
-    <img
-      class="page-bg__bowl-brand-img"
-      src="{% static 'images/qinchuan-rim-brand.png' %}"
-      alt=""
-      width="480"
-      height="54"
-    >
+    ...
   </div>
+  {% endcomment %}
   <main>
     <div class="shell">
       {% if messages %}
@@ -104,7 +79,6 @@
       <p class="mono" style="margin-top:0.5rem;opacity:0.85;">QC-01 · {% now "Y" %}</p>
     </div>
   </footer>
-  <script src="{% static 'js/decor.js' %}"></script>
   <script src="{% static 'js/theme.js' %}"></script>
 </body>
 </html>
