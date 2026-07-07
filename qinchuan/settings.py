@@ -13,7 +13,7 @@ SECRET_KEY = "django-insecure-dev-key-change-before-production"
 DEBUG = True
 
 ALLOWED_HOSTS: list[str] = ["localhost", "127.0.0.1"]
-ALLOWED_HOSTS += ["13.62.55.16"]
+ALLOWED_HOSTS += ["13.62.55.16", "qinchuan.nl", "www.qinchuan.nl"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

@@ -17,7 +17,7 @@
   <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/qinchuan.css' %}">
 </head>
 <body>
@@ -44,6 +44,42 @@
       </nav>
     </div>
   </header>
+  <div class="page-bg-decor" aria-hidden="true">
+    <div class="page-bg__bowl">
+      <div class="page-bg__bowl-rim">
+        <div class="page-bg__bowl-rim__opening"></div>
+      </div>
+    </div>
+    <div class="page-bg">
+      <div class="page-bg__noodle-wrap">
+        <svg class="page-bg__noodle" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="noodle-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e8e4d8"/>
+              <stop offset="22%" stop-color="#f7f4ec"/>
+              <stop offset="50%" stop-color="#fffdf8"/>
+              <stop offset="78%" stop-color="#f5f2ea"/>
+              <stop offset="100%" stop-color="#ddd8cc"/>
+            </linearGradient>
+            <linearGradient id="noodle-shine" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+              <stop offset="40%" stop-color="rgba(255,255,255,0.05)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+            </linearGradient>
+          </defs>
+          <path class="page-bg__noodle-body" fill="url(#noodle-fill)" d="M 52 0 C 68 120 42 240 58 360 C 74 480 46 600 62 720 C 78 840 50 920 56 1000 L 944 1000 C 950 920 922 840 938 720 C 954 600 926 480 942 360 C 958 240 932 120 948 0 Z"/>
+          <path class="page-bg__noodle-highlight" fill="url(#noodle-shine)" d="M 52 0 C 68 120 42 240 58 360 C 74 480 46 600 62 720 C 78 840 50 920 56 1000 L 944 1000 C 950 920 922 840 938 720 C 954 600 926 480 942 360 C 958 240 932 120 948 0 Z"/>
+        </svg>
+      </div>
+    </div>
+    <img
+      class="page-bg__bowl-brand-img"
+      src="{% static 'images/qinchuan-rim-brand.png' %}"
+      alt=""
+      width="480"
+      height="54"
+    >
+  </div>
   <main>
     <div class="shell">
       {% if messages %}
@@ -59,9 +95,16 @@
   <footer class="site-footer">
     <div class="shell">
       <p>QinChuan · Eindhoven · Hand pulled noodles</p>
+      <div class="site-footer__contact">
+        <p>
+          <a href="https://www.google.com/maps/place/Nieuwe+Emmasingel+42,+5611+AM+Eindhoven/@51.4394182,5.4764023,19z/data=!4m15!1m8!3m7!1s0x47c6d91b4a959221:0x8be9ec08ad0774d9!2sNieuwe+Emmasingel+42,+5611+AM+Eindhoven!3b1!8m2!3d51.44!4d5.476!16s%2Fg%2F11xvmw7r6m!3m5!1s0x47c6d91b4a959221:0xf15d83a42b39cbed!8m2!3d51.4392405!4d5.4759797!16s%2Fg%2F11q2nlgzzd?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Nieuwe Emmasingel 42, 5611 AM Eindhoven</a>
+        </p>
+        <p><a href="mailto:info@qinchuan.nl">info@qinchuan.nl</a></p>
+      </div>
       <p class="mono" style="margin-top:0.5rem;opacity:0.85;">QC-01 · {% now "Y" %}</p>
     </div>
   </footer>
+  <script src="{% static 'js/decor.js' %}"></script>
   <script src="{% static 'js/theme.js' %}"></script>
 </body>
 </html>
