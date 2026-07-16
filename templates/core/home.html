@@ -15,27 +15,15 @@
     </div>
   </div>
   <div class="hero__bowl" aria-hidden="true">
-    <video
-      class="hero__bowl-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
+    <img
+      class="hero__bowl-img"
+      src="{% static 'images/bowl_noodle_topdown.png' %}"
+      alt=""
+      width="800"
+      height="800"
+      decoding="async"
+      fetchpriority="high"
     >
-      <source
-        src="{% static 'video/0716_black_background_removed_smooth_edge.webm' %}"
-        type="video/webm"
-      >
-      <source
-        src="{% static 'video/0716_black_background_removed_smooth_edge.mov' %}"
-        type='video/mp4; codecs="hvc1"'
-      >
-      <source
-        src="{% static 'video/0716_black_background_removed_smooth_edge.mov' %}"
-        type="video/quicktime"
-      >
-    </video>
   </div>
 </section>
 
@@ -103,7 +91,4 @@
     <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order from the shop</a>
   </div>
 </section>
-{% endblock %}
-{% block extra_js %}
-<script src="{% static 'js/bowl-video.js' %}"></script>
 {% endblock %}

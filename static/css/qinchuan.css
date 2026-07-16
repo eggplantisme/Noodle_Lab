@@ -356,22 +356,17 @@ main {
   overflow: visible;
 }
 
-.hero__bowl-video {
-  --bowl-rot: -18deg;
-  --bowl-scale: 1.02;
+.hero__bowl-img {
   display: block;
-  width: min(100%, 520px);
+  width: min(100%, 420px);
+  aspect-ratio: 1;
   height: auto;
-  transform: rotate(var(--bowl-rot)) scale(var(--bowl-scale));
+  border-radius: 50%;
+  object-fit: cover;
   transform-origin: center center;
-  filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.28));
-  animation: bowl-drift 10s ease-in-out infinite;
-}
-
-/* Fallback when WebM plays without alpha (e.g. some Android browsers) */
-.hero__bowl-video--knockout {
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 18px 36px rgba(42, 31, 22, 0.18));
+  /* Knock out the solid black square behind the circular bowl */
+  filter: drop-shadow(0 20px 36px rgba(42, 31, 22, 0.2));
+  animation: bowl-spin 36s linear infinite;
 }
 
 @media (max-width: 880px) {
@@ -380,24 +375,22 @@ main {
     min-height: clamp(240px, 70vw, 380px);
   }
 
-  .hero__bowl-video {
-    --bowl-rot: -14deg;
-    --bowl-scale: 1;
-    width: min(92vw, 400px);
+  .hero__bowl-img {
+    width: min(78vw, 340px);
   }
 }
 
-@keyframes bowl-drift {
-  0%, 100% {
-    transform: rotate(var(--bowl-rot)) scale(var(--bowl-scale)) translateY(0);
+@keyframes bowl-spin {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(calc(var(--bowl-rot) + 4deg)) scale(calc(var(--bowl-scale) + 0.02)) translateY(-10px);
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__bowl-video {
+  .hero__bowl-img {
     animation: none;
   }
 }
