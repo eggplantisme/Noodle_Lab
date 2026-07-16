@@ -1,58 +1,93 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}QinChuan · Eindhoven{% endblock %}
 {% block content %}
-<section class="hero">
-  <div>
-    <p class="hero__eyebrow">Eindhoven · QinChuan noodles</p>
-    <h1>Warm bowls. Precise craft. A bold taste of QinChuan.</h1>
+<section class="hero hero--bowl">
+  <div class="hero__copy">
+    <p class="hero__eyebrow">Eindhoven · Hand pulled noodles</p>
+    <h1>QinChuan</h1>
     <p class="hero__lead">
-      QinChuan is a cozy kitchen where slow broths, springy noodles, and small-batch toppings come together.
-      Book a table, or take home kits and merch from our shop.
+      Warm bowls, springy noodles, and slow broths — book a table or take QinChuan home.
     </p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
       <a class="btn btn--ghost" href="{% url 'shop:list' %}">Browse the shop</a>
     </div>
   </div>
-  <div class="hero__panel">
-    <span class="tag">Today at QinChuan</span>
-    <p style="margin:0;color:var(--ink-muted);font-size:0.95rem;">
-      We run timed seating during peak hours so every bowl leaves the pass at its best. Reserve ahead — walk-ins when space allows.
-    </p>
-    <div class="hero__stat">
-      <strong>Open weekly</strong>
-      Tue–Sun · 12:00–20:00 · Eindhoven city center
-    </div>
-    <div class="hero__stat">
-      <strong>Kitchen notes</strong>
-      Vegetarian broths rotating weekly · allergy-aware kitchen (ask us)
-    </div>
+  <div class="hero__bowl" aria-hidden="true">
+    <video
+      class="hero__bowl-video"
+      src="{% static 'video/0716_black_background_removed_smooth_edge.webm' %}"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
   </div>
 </section>
 
-<section class="section">
-  <div class="section__head">
-    <div>
-      <h2>Three reasons to visit</h2>
-      <p>Designed for warm service, generous bowls, and honest food.</p>
-    </div>
+<section class="feature-row">
+  <div class="feature-row__media feature-row__media--crop feature-row__media--lamian">
+    <video
+      class="feature-row__video feature-row__video--crop feature-row__video--lamian"
+      src="{% static 'video/lamian.mp4' %}"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
   </div>
-  <div class="card-grid">
-    <article class="card">
-      <span class="tag">Broth</span>
-      <h3>Low &amp; slow</h3>
-      <p>Long simmers, careful skimming, and the patience that gives every bowl depth.</p>
-    </article>
-    <article class="card">
-      <span class="tag">Noodles</span>
-      <h3>Spring &amp; bite</h3>
-      <p>Fresh batches through the day. We chase texture as much as taste — al dente, never mushy.</p>
-    </article>
-    <article class="card">
-      <span class="tag">Shop</span>
-      <h3>Take QinChuan home</h3>
-      <p>Chili oils, noodle kits, and limited drops — built for curious cooks and hungry neighbors.</p>
-    </article>
+  <div class="feature-row__copy">
+    <p class="feature-row__eyebrow">Hand pulled</p>
+    <h2>Noodles pulled to order</h2>
+    <p>
+      Fresh batches through the day — stretched by hand for spring, bite, and that
+      al dente finish we chase in every bowl.
+    </p>
+  </div>
+</section>
+
+<section class="feature-row feature-row--flip">
+  <div class="feature-row__media feature-row__media--crop">
+    <video
+      class="feature-row__video feature-row__video--crop"
+      src="{% static 'video/jiaotou.mp4' %}"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+  </div>
+  <div class="feature-row__copy">
+    <p class="feature-row__eyebrow">Ingredients &amp; sauces</p>
+    <h2>Toppings, oils, and depth</h2>
+    <p>
+      From chili oils to slow broths and small-batch sauces — the ingredients that
+      give every QinChuan bowl its character.
+    </p>
+    <a class="btn btn--ghost" href="{% url 'shop:list' %}">Browse sauces &amp; kits</a>
+  </div>
+</section>
+
+<section class="feature-row">
+  <div class="feature-row__media feature-row__media--crop feature-row__media--takeaway">
+    <video
+      class="feature-row__video feature-row__video--crop feature-row__video--takeaway"
+      src="{% static 'video/takeaway.mp4' %}"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+  </div>
+  <div class="feature-row__copy">
+    <p class="feature-row__eyebrow">Takeaway &amp; delivery</p>
+    <h2>Enjoy QinChuan at home</h2>
+    <p>
+      Order for pickup or delivery — the same careful bowls, chili oils, and noodle kits,
+      ready when you are across Eindhoven.
+    </p>
+    <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order from the shop</a>
   </div>
 </section>
 {% endblock %}
