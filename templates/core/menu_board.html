@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>QinChuan · Menu Board</title>
+  <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/menu-board.css' %}">
+</head>
+<body class="menu-board{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
+  <div class="menu-board__stage">
+    <div class="menu-board__canvas">
+      <header class="menu-board__header">
+        <div class="menu-board__brand">
+          <img class="menu-board__logo" src="{% static 'logo/Logo_QinChuan.svg' %}" alt="" width="72" height="57">
+          <div class="menu-board__brand-text">
+            <p class="menu-board__eyebrow">Hand-pulled noodles · Eindhoven</p>
+            <h1>QinChuan</h1>
+          </div>
+        </div>
+        <p class="menu-board__tagline">Toppings</p>
+      </header>
+
+      <main class="menu-board__grid" aria-label="Toppings menu">
+        {% for item in toppings %}
+        <article class="topping">
+          <header class="topping__head">
+            <h2 class="topping__name">{{ item.name }}</h2>
+            {% if item.note %}
+            <p class="topping__note">{{ item.note }}</p>
+            {% endif %}
+          </header>
+          <ul class="topping__variants">
+            {% for variant in item.variants %}
+            <li class="variant{% if variant.spicy %} variant--spicy{% endif %}">
+              <span class="variant__label">{{ variant.label }}</span>
+              {% if variant.spicy %}
+              <span class="variant__heat" aria-label="spicy">Hot</span>
+              {% else %}
+              <span class="variant__heat variant__heat--mild" aria-label="mild">Mild</span>
+              {% endif %}
+              <span class="variant__price">€{{ variant.price }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+        {% endfor %}
+      </main>
+
+      <footer class="menu-board__footer">
+        <p>{{ footer_note }}</p>
+        <p class="menu-board__hint">Ask staff for spice level</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

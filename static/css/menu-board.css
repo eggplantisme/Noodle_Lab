@@ -1,0 +1,296 @@
+/* QinChuan in-store menu board — landscape content on portrait-mounted screens */
+
+:root {
+  --mb-bg-deep: #1a1410;
+  --mb-ink: #f4ebe3;
+  --mb-ink-muted: #c9b8a8;
+  --mb-line: rgba(244, 235, 227, 0.12);
+  --mb-accent: #e8913a;
+  --mb-accent-hot: #ff6b35;
+  --mb-mild: #7eb89a;
+  --mb-font: "Aleo", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--mb-bg-deep);
+  color: var(--mb-ink);
+  font-family: var(--mb-font);
+}
+
+.menu-board__stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 10%, rgba(232, 145, 58, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 90%, rgba(255, 107, 53, 0.12), transparent 50%),
+    var(--mb-bg-deep);
+}
+
+.menu-board__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.4rem, 1.2vmin, 1rem);
+  padding: clamp(0.7rem, 2vmin, 1.6rem) clamp(0.9rem, 2.5vmin, 2.2rem);
+  container-type: size;
+  container-name: board;
+}
+
+/*
+  Portrait-mounted screen: size as landscape, then swing into the tall viewport.
+  top/left offsets + origin top-left keep edges flush (no blank band).
+*/
+.menu-board--rotate-cw .menu-board__canvas,
+.menu-board--rotate-ccw .menu-board__canvas {
+  inset: auto;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  max-width: none;
+  max-height: none;
+  transform-origin: top left;
+}
+
+.menu-board--rotate-cw .menu-board__canvas {
+  top: 0;
+  left: 100%;
+  transform: rotate(90deg);
+}
+
+.menu-board--rotate-ccw .menu-board__canvas {
+  top: 100%;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.menu-board__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 0;
+  border-bottom: 1px solid var(--mb-line);
+  padding-bottom: clamp(0.35rem, 1.2cqh, 0.75rem);
+}
+
+.menu-board__brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1.4cqw, 1rem);
+  min-width: 0;
+}
+
+.menu-board__logo {
+  width: clamp(36px, 7cqh, 56px);
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.menu-board__eyebrow {
+  margin: 0 0 0.15rem;
+  font-size: clamp(0.65rem, 2.2cqh, 0.9rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mb-ink-muted);
+}
+
+.menu-board__brand-text h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 6.5cqh, 2.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.menu-board__tagline {
+  margin: 0;
+  font-size: clamp(1rem, 4.2cqh, 1.7rem);
+  font-weight: 600;
+  color: var(--mb-ink-muted);
+  white-space: nowrap;
+}
+
+.menu-board__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.8cqw, 1.4rem);
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.topping {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.45rem, 1.5cqh, 0.9rem);
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.6rem, 2cqh, 1.1rem);
+  border-left: 3px solid var(--mb-accent);
+  background: linear-gradient(180deg, rgba(46, 36, 28, 0.85), rgba(36, 28, 22, 0.55));
+}
+
+.topping:nth-child(2) {
+  border-left-color: #d4a574;
+}
+
+.topping:nth-child(3) {
+  border-left-color: #c4784a;
+}
+
+.topping__head {
+  border-bottom: 1px solid var(--mb-line);
+  padding-bottom: clamp(0.35rem, 1.1cqh, 0.55rem);
+  min-width: 0;
+}
+
+.topping__name {
+  margin: 0;
+  font-size: clamp(1.15rem, 5cqh, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.topping__note {
+  margin: 0.3rem 0 0;
+  font-size: clamp(0.7rem, 2.4cqh, 0.95rem);
+  color: var(--mb-ink-muted);
+}
+
+.topping__variants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(0.35rem, 1.4cqh, 0.75rem);
+  align-content: start;
+  min-height: 0;
+}
+
+.variant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(0.45rem, 1.2cqw, 0.9rem);
+  padding: clamp(0.4rem, 1.5cqh, 0.85rem) 0;
+  border-bottom: 1px dashed rgba(244, 235, 227, 0.14);
+  min-width: 0;
+}
+
+.variant:last-child {
+  border-bottom: 0;
+}
+
+.variant__label {
+  font-size: clamp(1rem, 4cqh, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.variant__heat {
+  display: inline-grid;
+  place-items: center;
+  min-width: clamp(2.4rem, 7cqh, 3.4rem);
+  height: clamp(1.6rem, 4.8cqh, 2.2rem);
+  padding: 0 0.4rem;
+  border-radius: 7px;
+  font-size: clamp(0.65rem, 2.2cqh, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1a1008;
+  background: linear-gradient(135deg, var(--mb-accent-hot), var(--mb-accent));
+}
+
+.variant__heat--mild {
+  color: #123024;
+  background: linear-gradient(135deg, #8fceb0, var(--mb-mild));
+}
+
+.variant__price {
+  font-size: clamp(1.05rem, 4.2cqh, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mb-accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.2ch;
+  text-align: right;
+}
+
+.menu-board__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 0;
+  border-top: 1px solid var(--mb-line);
+  padding-top: clamp(0.35rem, 1.2cqh, 0.7rem);
+  color: var(--mb-ink-muted);
+  font-size: clamp(0.7rem, 2.4cqh, 0.95rem);
+}
+
+.menu-board__footer p {
+  margin: 0;
+}
+
+.menu-board__hint {
+  white-space: nowrap;
+  color: var(--mb-accent);
+}
+
+@keyframes mb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-board__header {
+  animation: mb-fade-up 0.7s ease both;
+}
+
+.topping {
+  animation: mb-fade-up 0.75s ease both;
+}
+
+.topping:nth-child(1) { animation-delay: 0.08s; }
+.topping:nth-child(2) { animation-delay: 0.16s; }
+.topping:nth-child(3) { animation-delay: 0.24s; }
+
+.menu-board__footer {
+  animation: mb-fade-up 0.8s ease both;
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-board__header,
+  .topping,
+  .menu-board__footer {
+    animation: none;
+  }
+}
