@@ -23,38 +23,48 @@
             <h1>QinChuan</h1>
           </div>
         </div>
-        <p class="menu-board__tagline">Toppings</p>
+        <p class="menu-board__tagline">Menu</p>
       </header>
 
-      <main class="menu-board__grid" aria-label="Toppings menu">
-        {% for item in toppings %}
-        <article class="topping">
-          <header class="topping__head">
-            <h2 class="topping__name">{{ item.name }}</h2>
-            {% if item.note %}
-            <p class="topping__note">{{ item.note }}</p>
+      <main class="menu-board__grid" aria-label="Menu">
+        {% for item in items %}
+        <article class="dish">
+          <div class="dish__media">
+            {% if item.image %}
+            <img
+              class="dish__img"
+              src="{% static item.image %}"
+              alt="{{ item.name }}"
+              width="800"
+              height="800"
+              decoding="async"
+              {% if forloop.first %}fetchpriority="high"{% endif %}
+            >
+            {% else %}
+            <div class="dish__placeholder" aria-hidden="true">
+              <span>Photo soon</span>
+            </div>
             {% endif %}
-          </header>
-          <ul class="topping__variants">
-            {% for variant in item.variants %}
-            <li class="variant{% if variant.spicy %} variant--spicy{% endif %}">
-              <span class="variant__label">{{ variant.label }}</span>
-              {% if variant.spicy %}
-              <span class="variant__heat" aria-label="spicy">Hot</span>
-              {% else %}
-              <span class="variant__heat variant__heat--mild" aria-label="mild">Mild</span>
-              {% endif %}
-              <span class="variant__price">€{{ variant.price }}</span>
-            </li>
-            {% endfor %}
-          </ul>
+            <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
+          </div>
+          <div class="dish__body">
+            <h2 class="dish__name">{{ item.name }}</h2>
+            <p class="dish__tagline">{{ item.tagline }}</p>
+            {% if item.includes %}
+            <ul class="dish__includes">
+              {% for part in item.includes %}
+              <li>{{ part }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
         </article>
         {% endfor %}
       </main>
 
       <footer class="menu-board__footer">
         <p>{{ footer_note }}</p>
-        <p class="menu-board__hint">Ask staff for spice level</p>
+        <p class="menu-board__hint">Ask staff for mild or spicy</p>
       </footer>
     </div>
   </div>

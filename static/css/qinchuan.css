@@ -840,6 +840,31 @@ textarea.input {
   text-decoration: underline;
 }
 
+.site-footer__social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 0.85rem;
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  color: inherit;
+  line-height: 0;
+}
+
+.site-footer__social a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer__social svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
 .mono {
   font-family: var(--font-mono);
 }

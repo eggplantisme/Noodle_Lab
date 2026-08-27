@@ -1,30 +1,27 @@
 from django.shortcuts import render
 
-# Placeholder prices / copy — easy to edit until the real menu is finalized.
-MENU_TOPPINGS = [
+# In-store digital menu — edit items here. Use image=None until a photo is ready.
+MENU_ITEMS = [
     {
-        "name": "Beef topping",
-        "note": "Slow-braised",
-        "variants": [
-            {"label": "Mild", "spicy": False, "price": "12.50"},
-            {"label": "Spicy", "spicy": True, "price": "12.50"},
-        ],
+        "name": "Beef Noodle",
+        "price": "15",
+        "image": "images/menu/beef_menu.png",
+        "tagline": "Slow-braised beef on hand-pulled noodles",
+        "includes": ["Beef", "Green onion", "Chili oil", "Bok choy"],
     },
     {
-        "name": "Tofu topping",
-        "note": "Soft tofu",
-        "variants": [
-            {"label": "Mild", "spicy": False, "price": "10.50"},
-            {"label": "Spicy", "spicy": True, "price": "10.50"},
-        ],
+        "name": "Tofu Noodle",
+        "price": "12",
+        "image": None,
+        "tagline": "Soft tofu with savory house sauce",
+        "includes": ["Tofu", "Green onion", "Chili oil", "Bok choy"],
     },
     {
-        "name": "Shiitake topping",
-        "note": "Fragrant mushrooms",
-        "variants": [
-            {"label": "Mild", "spicy": False, "price": "11.00"},
-            {"label": "Spicy", "spicy": True, "price": "11.00"},
-        ],
+        "name": "Shiitake Noodle",
+        "price": "13",
+        "image": None,
+        "tagline": "Fragrant mushrooms, rich and earthy",
+        "includes": ["Shiitake", "Green onion", "Chili oil", "Bok choy"],
     },
 ]
 
@@ -45,8 +42,8 @@ def menu_board(request):
         request,
         "core/menu_board.html",
         {
-            "toppings": MENU_TOPPINGS,
+            "items": MENU_ITEMS,
             "rotate": rotate,
-            "footer_note": "Noodles pulled to order",
+            "footer_note": "Hand-pulled noodles · Made to order",
         },
     )
