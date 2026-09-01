@@ -5,14 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>QinChuan · Menu Board</title>
+  <title>QinChuan · {{ board_title }}</title>
   <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/menu-board.css' %}">
 </head>
-<body class="menu-board{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
+<body class="menu-board menu-board--{{ kind }}{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
   <div class="menu-board__stage">
     <div class="menu-board__canvas">
       <header class="menu-board__header">
@@ -20,51 +17,88 @@
           <img class="menu-board__logo" src="{% static 'logo/Logo_QinChuan.svg' %}" alt="" width="72" height="57">
           <div class="menu-board__brand-text">
             <p class="menu-board__eyebrow">Hand-pulled noodles · Eindhoven</p>
-            <h1>QinChuan</h1>
+            <h1>QIN CHUAN</h1>
           </div>
         </div>
-        <p class="menu-board__tagline">Menu</p>
+        <p class="menu-board__tagline">{{ board_title }}</p>
       </header>
 
-      <main class="menu-board__grid" aria-label="Menu">
-        {% for item in items %}
-        <article class="dish">
-          <div class="dish__media">
-            {% if item.image %}
-            <img
-              class="dish__img"
-              src="{% static item.image %}"
-              alt="{{ item.name }}"
-              width="800"
-              height="800"
-              decoding="async"
-              {% if forloop.first %}fetchpriority="high"{% endif %}
-            >
-            {% else %}
-            <div class="dish__placeholder" aria-hidden="true">
-              <span>Photo soon</span>
+      <div class="menu-board__panel">
+        <main class="menu-board__grid" aria-label="{{ board_title }}">
+          {% for item in items %}
+          <article class="dish">
+            <div class="dish__media">
+              {% if item.image %}
+              <img
+                class="dish__img"
+                src="{% static item.image %}"
+                alt="{{ item.name }}"
+                width="800"
+                height="800"
+                decoding="async"
+                {% if forloop.first %}fetchpriority="high"{% endif %}
+              >
+              {% else %}
+              <div class="dish__placeholder" aria-hidden="true">
+                <span>Photo soon</span>
+              </div>
+              {% endif %}
+              {% if item.prices %}
+              <p class="dish__price dish__price--multi">
+                {% for p in item.prices %}
+                <span class="dish__price-tier">
+                  <span class="dish__price-size">{{ p.label }}</span>
+                  <span class="dish__price-amount"><span class="dish__currency">€</span>{{ p.value }}</span>
+                </span>
+                {% endfor %}
+              </p>
+              {% elif item.price %}
+              <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
+              {% endif %}
             </div>
-            {% endif %}
-            <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
+            <div class="dish__body">
+              <h2 class="dish__name">{{ item.name }}</h2>
+              {% if item.name_zh %}<p class="dish__name-zh">{{ item.name_zh }}</p>{% endif %}
+              {% if item.tagline %}<p class="dish__tagline">{{ item.tagline }}</p>{% endif %}
+              {% if item.includes %}
+              <ul class="dish__includes">
+                {% for part in item.includes %}
+                <li>{{ part }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </main>
+        {% if shared %}
+        <aside class="menu-board__shared" aria-label="{{ shared.label }}">
+          <p class="menu-board__shared-label">
+            {{ shared.label }}
+            {% if shared.label_zh %}<span>{{ shared.label_zh }}</span>{% endif %}
+          </p>
+          <div class="menu-board__shared-groups">
+            {% for group in shared.groups %}
+            <div class="menu-board__shared-group">
+              <p class="menu-board__shared-group-name">{{ group.name }}{% if group.name_zh %} · {{ group.name_zh }}{% endif %}</p>
+              <ul>
+                {% for part in group.items %}
+                <li>
+                  <span class="menu-board__shared-zh">{{ part.zh }}</span>
+                  <span class="menu-board__shared-en">{{ part.en }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
           </div>
-          <div class="dish__body">
-            <h2 class="dish__name">{{ item.name }}</h2>
-            <p class="dish__tagline">{{ item.tagline }}</p>
-            {% if item.includes %}
-            <ul class="dish__includes">
-              {% for part in item.includes %}
-              <li>{{ part }}</li>
-              {% endfor %}
-            </ul>
-            {% endif %}
-          </div>
-        </article>
-        {% endfor %}
-      </main>
+        </aside>
+        {% endif %}
+      </div>
 
       <footer class="menu-board__footer">
         <p>{{ footer_note }}</p>
-        <p class="menu-board__hint">Ask staff for mild or spicy</p>
+        {% if hint %}<p class="menu-board__hint">{{ hint }}</p>{% endif %}
       </footer>
     </div>
   </div>

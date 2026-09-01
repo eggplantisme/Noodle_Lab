@@ -1,30 +1,62 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}QinChuan · Eindhoven{% endblock %}
+{% block title %}Qin Chuan · Eindhoven{% endblock %}
 {% block content %}
-<section class="hero hero--bowl">
-  <div class="hero__copy">
-    <p class="hero__eyebrow">Eindhoven · Hand pulled noodles</p>
-    <h1>QinChuan</h1>
-    <p class="hero__lead">
-      Warm bowls, springy noodles, and slow broths — book a table or take QinChuan home.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
-      <a class="btn btn--ghost" href="{% url 'shop:list' %}">Browse the shop</a>
+<section id="hero" class="hero hero--signature">
+  <div class="hero__orbit">
+    <div class="hero__orbit-stage">
+      <svg class="hero__orbit-track" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <ellipse cx="500" cy="280" rx="420" ry="215" />
+      </svg>
+      <figure class="hero-bowl hero-bowl--beef" style="--i: 0">
+        <img
+          src="{% static 'images/menu/beef_noodles.png' %}"
+          alt="Beef hand-pulled noodles"
+          width="2000"
+          height="2000"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </figure>
+      <figure class="hero-bowl hero-bowl--tofu" style="--i: 1">
+        <img
+          src="{% static 'images/menu/tofu_noodles.png' %}"
+          alt="Tofu and shiitake hand-pulled noodles"
+          width="800"
+          height="800"
+          decoding="async"
+        >
+      </figure>
+      <figure class="hero-bowl hero-bowl--eggplant" style="--i: 2">
+        <img
+          src="{% static 'images/menu/eggplant_noodles.png' %}"
+          alt="Eggplant hand-pulled noodles"
+          width="800"
+          height="800"
+          decoding="async"
+        >
+      </figure>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__eyebrow">Eindhoven · Hand-pulled noodles</p>
+      <h1>Qin Chuan</h1>
+      <p class="hero__lead">
+        Hand-pulled noodles, made bowl by bowl — finished with chili oil, slow broth,
+        and toppings from Xi'an-inspired kitchens.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
+        <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order noodles</a>
+      </div>
     </div>
   </div>
-  <div class="hero__bowl" aria-hidden="true">
-    <img
-      class="hero__bowl-img"
-      src="{% static 'images/bowl_noodle_topdown.png' %}"
-      alt=""
-      width="800"
-      height="800"
-      decoding="async"
-      fetchpriority="high"
-    >
-  </div>
+
+  <ul class="hero__steps">
+    <li>Pulled fresh</li>
+    <li>Sauced hot</li>
+    <li>Served fast</li>
+  </ul>
 </section>
 
 <section class="feature-row">
@@ -91,4 +123,7 @@
     <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order from the shop</a>
   </div>
 </section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/hero-orbit.js' %}"></script>
 {% endblock %}
