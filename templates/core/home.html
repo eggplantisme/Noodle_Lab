@@ -47,7 +47,9 @@
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
+        {% comment %} Temporarily disabled: shop / basket
         <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order noodles</a>
+        {% endcomment %}
       </div>
     </div>
   </div>
@@ -98,7 +100,9 @@
       From chili oils to slow broths and small-batch sauces — the ingredients that
       give every QinChuan bowl its character.
     </p>
+    {% comment %} Temporarily disabled: shop / basket
     <a class="btn btn--ghost" href="{% url 'shop:list' %}">Browse sauces &amp; kits</a>
+    {% endcomment %}
   </div>
 </section>
 
@@ -120,7 +124,9 @@
       Order for pickup or delivery — the same careful bowls, chili oils, and noodle kits,
       ready when you are across Eindhoven.
     </p>
+    {% comment %} Temporarily disabled: shop / basket
     <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order from the shop</a>
+    {% endcomment %}
   </div>
 </section>
 {% endblock %}

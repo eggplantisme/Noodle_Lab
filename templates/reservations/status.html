@@ -59,4 +59,16 @@
     <a href="{% url 'reservations:reserve' %}">← Back to reservation</a>
   </p>
 </div>
+<script>
+(function () {
+  var tel = document.getElementById('id_tel');
+  if (!tel) return;
+  var keepDigits = function () {
+    tel.value = tel.value.replace(/\D/g, '');
+  };
+  tel.addEventListener('input', keepDigits);
+  tel.addEventListener('blur', keepDigits);
+  keepDigits();
+})();
+</script>
 {% endblock %}

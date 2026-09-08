@@ -21,4 +21,4 @@ TIME_SLOTS = [
     time(20, 0),
 ]
 
-MAX_SEATS_PER_SLOT = 50
+MAX_SEATS_PER_SLOT = 24

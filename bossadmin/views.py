@@ -2,10 +2,14 @@ import hmac
 
 from django.conf import settings
 from django.contrib import messages
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from reservations.models import Reservation
+from reservations.services import expire_pending_reservations
 from shop.models import Order
 
 from .decorators import boss_admin_required
@@ -71,17 +75,60 @@ def dashboard(request):
     )
 
 
-@boss_admin_required
-def reservations_list(request):
+def _reservation_payload(r: Reservation) -> dict:
+    created = timezone.localtime(r.created_at)
+    return {
+        "id": str(r.pk),
+        "status": r.status,
+        "status_label": r.get_status_display(),
+        "date": r.date.isoformat(),
+        "time": r.time.strftime("%H:%M"),
+        "name": r.name,
+        "tel": r.tel,
+        "guests": r.guests,
+        "created_at": created.strftime("%Y-%m-%d %H:%M"),
+        "confirm_url": reverse("bossadmin:reservation_confirm", kwargs={"pk": r.pk}),
+        "decline_url": reverse("bossadmin:reservation_decline", kwargs={"pk": r.pk}),
+    }
+
+
+def _filtered_reservations(request):
     qs = Reservation.objects.all()
     status = request.GET.get("status")
     if status in dict(Reservation.Status.choices):
         qs = qs.filter(status=status)
+    else:
+        status = ""
+    return qs, status
+
+
+@boss_admin_required
+def reservations_list(request):
+    expire_pending_reservations()
+    qs, status = _filtered_reservations(request)
     return render(
         request,
         "bossadmin/reservations.html",
         {"reservations": qs, "status_filter": status, "status_choices": Reservation.Status.choices},
     )
+
+
+@require_GET
+@boss_admin_required
+def reservations_feed(request):
+    expire_pending_reservations()
+    qs, status = _filtered_reservations(request)
+    pending = Reservation.objects.filter(status=Reservation.Status.PENDING)
+    payload = {
+        "ok": True,
+        "status_filter": status,
+        "pending_count": pending.count(),
+        "items": [_reservation_payload(r) for r in qs],
+        "pending": [_reservation_payload(r) for r in pending],
+    }
+    response = JsonResponse(payload)
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 @require_POST

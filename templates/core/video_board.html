@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>QinChuan · Screen</title>
+  <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/video-board.css' %}">
+</head>
+<body class="video-board{% if rotate %} video-board--rotate-{{ rotate }}{% endif %}" data-rotate="{{ rotate }}">
+  <div class="video-board__stage">
+    <canvas class="video-board__view" aria-hidden="true"></canvas>
+    <div class="video-board__sources">
+      {% for src in videos %}
+      <video
+        class="video-board__clip"
+        src="{% static src %}"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      {% endfor %}
+    </div>
+  </div>
+  <script>
+    (function () {
+      var clips = Array.prototype.slice.call(document.querySelectorAll(".video-board__clip"));
+      var canvas = document.querySelector(".video-board__view");
+      if (!clips.length || !canvas) return;
+
+      var ctx = canvas.getContext("2d", { alpha: false });
+      var rotate = document.body.getAttribute("data-rotate") || "";
+      var index = 0;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function sizeCanvas() {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+      }
+
+      function cover(destW, destH, video) {
+        var vw = video.videoWidth;
+        var vh = video.videoHeight;
+        if (!vw || !vh) {
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, destW, destH);
+          return;
+        }
+        var scale = Math.max(destW / vw, destH / vh);
+        var dw = vw * scale;
+        var dh = vh * scale;
+        var x = (destW - dw) / 2;
+        var y = (destH - dh) / 2;
+        ctx.drawImage(video, x, y, dw, dh);
+      }
+
+      function paint() {
+        var video = clips[index];
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, w, h);
+
+        if (rotate === "ccw") {
+          ctx.translate(0, h);
+          ctx.rotate(-Math.PI / 2);
+          cover(h, w, video);
+        } else if (rotate === "cw") {
+          ctx.translate(w, 0);
+          ctx.rotate(Math.PI / 2);
+          cover(h, w, video);
+        } else {
+          cover(w, h, video);
+        }
+        requestAnimationFrame(paint);
+      }
+
+      function show(next) {
+        clips.forEach(function (clip, i) {
+          if (i !== next) {
+            clip.pause();
+            try { clip.currentTime = 0; } catch (e) {}
+          }
+        });
+        index = next;
+        var active = clips[index];
+        active.muted = true;
+        var play = active.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+
+      clips.forEach(function (clip, i) {
+        clip.addEventListener("ended", function () {
+          show((i + 1) % clips.length);
+        });
+      });
+
+      document.addEventListener("click", function () {
+        var active = clips[index];
+        if (active.paused) show(index);
+      });
+
+      window.addEventListener("resize", sizeCanvas);
+      sizeCanvas();
+      show(0);
+      requestAnimationFrame(paint);
+    })();
+  </script>
+</body>
+</html>

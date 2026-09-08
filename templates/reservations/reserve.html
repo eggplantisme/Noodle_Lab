@@ -95,6 +95,15 @@
       window.location.href = u.toString();
     });
   }
+  var tel = form.querySelector('[name="tel"]');
+  if (tel) {
+    var keepDigits = function () {
+      tel.value = tel.value.replace(/\D/g, '');
+    };
+    tel.addEventListener('input', keepDigits);
+    tel.addEventListener('blur', keepDigits);
+    keepDigits();
+  }
 })();
 </script>
 {% endblock %}

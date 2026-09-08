@@ -8,6 +8,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("bossadmin/", include("bossadmin.urls")),
     path("reservations/", include("reservations.urls", namespace="reservations")),
-    path("shop/", include("shop.urls", namespace="shop")),
+    # Temporarily disabled: shop / basket
+    # path("shop/", include("shop.urls", namespace="shop")),
     path("", include("core.urls")),
 ]

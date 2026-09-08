@@ -1,17 +1,35 @@
 {% extends "bossadmin/staff_base.html" %}
+{% load static %}
 {% block title %}Reservations · Boss{% endblock %}
 {% block content %}
-<div class="panel">
-  <h1 class="panel__title">Reservations</h1>
-  <p class="panel__sub">Confirm or decline pending requests. Other statuses are read-only here.</p>
+<div
+  class="panel"
+  id="reservations-live"
+  data-feed-url="{% url 'bossadmin:reservations_feed' %}{% if status_filter %}?status={{ status_filter }}{% endif %}"
+  data-pending-url="{% url 'bossadmin:reservations' %}?status=pending"
+  data-csrf="{{ csrf_token }}"
+>
+  <div class="boss-live-head">
+    <div>
+      <h1 class="panel__title">Reservations</h1>
+      <p class="panel__sub">Confirm or decline pending requests. This list updates live when a guest books.</p>
+    </div>
+    <div class="boss-live-status">
+      <span class="boss-live-dot" aria-hidden="true"></span>
+      <span data-live-label>Live</span>
+      <span class="mono" data-pending-count></span>
+    </div>
+  </div>
 
-  <div style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+  <div class="boss-live-toolbar" style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
     <span style="font-size:0.85rem;color:var(--ink-muted);">Filter:</span>
     <a class="btn btn--ghost" style="padding:0.35rem 0.75rem;font-size:0.8rem;" href="{% url 'bossadmin:reservations' %}">All</a>
     {% for value, label in status_choices %}
     <a class="btn btn--ghost" style="padding:0.35rem 0.75rem;font-size:0.8rem;{% if status_filter == value %}border-color:var(--accent);color:var(--accent);{% endif %}" href="{% url 'bossadmin:reservations' %}?status={{ value }}">{{ label }}</a>
     {% endfor %}
+    <button type="button" class="btn btn--ghost" data-enable-alerts style="padding:0.35rem 0.75rem;font-size:0.8rem;margin-left:auto;">Enable sound &amp; desktop alerts</button>
   </div>
+  <div class="boss-live-toasts" data-live-toasts aria-live="polite"></div>
 
   <div class="boss-table-wrap">
     <table class="boss-table">
@@ -26,7 +44,7 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody data-live-body>
         {% for r in reservations %}
         <tr>
           <td><span class="badge {% if r.status == 'pending' %}badge--pending{% elif r.status == 'confirmed' %}badge--confirmed{% elif r.status == 'seated' %}badge--seated{% else %}badge--cancelled{% endif %}">{{ r.get_status_display }}</span></td>
@@ -57,4 +75,7 @@
     </table>
   </div>
 </div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/boss-reservations-live.js' %}"></script>
 {% endblock %}

@@ -1292,6 +1292,99 @@ textarea.input {
   background: rgba(232, 145, 58, 0.06);
 }
 
+.boss-live-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.boss-live-head .panel__title,
+.boss-live-head .panel__sub {
+  margin-right: 0;
+}
+.boss-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ok);
+  background: rgba(92, 186, 122, 0.12);
+  white-space: nowrap;
+}
+.boss-live-status [data-pending-count] {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.boss-live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 rgba(92, 186, 122, 0.6);
+  animation: boss-live-pulse 1.8s ease-out infinite;
+}
+.is-live-error .boss-live-status {
+  color: var(--warn);
+  background: rgba(232, 196, 58, 0.12);
+}
+.is-live-error .boss-live-dot {
+  background: var(--warn);
+  animation: none;
+}
+@keyframes boss-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(92, 186, 122, 0.55); }
+  70% { box-shadow: 0 0 0 0.45rem rgba(92, 186, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 186, 122, 0); }
+}
+.boss-live-toasts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.boss-live-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(232, 145, 58, 0.16);
+  border: 1px solid rgba(232, 145, 58, 0.4);
+  animation: boss-toast-in 0.25s ease-out;
+}
+.boss-live-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.boss-live-toast strong {
+  color: var(--accent);
+}
+.boss-live-toast a {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+@keyframes boss-toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.boss-table tbody tr.is-new-reservation td {
+  background: rgba(232, 145, 58, 0.16);
+  animation: boss-row-flash 2.8s ease-out;
+}
+@keyframes boss-row-flash {
+  0% { background: rgba(232, 145, 58, 0.32); }
+  100% { background: transparent; }
+}
+
 /* Decorative background: noodle + bowl (disabled — see templates/base.html)
 .page-bg-decor {
   ...

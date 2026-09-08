@@ -178,6 +178,25 @@ def _menu_rotate(request):
     return rotate
 
 
+SCREEN_VIDEOS = (
+    "video/screen-1.mp4",
+    "video/screen-2.mp4",
+)
+
+
+def video_board(request):
+    """Fullscreen in-store video loop for a portrait-mounted display."""
+    rotate = _menu_rotate(request)
+    return render(
+        request,
+        "core/video_board.html",
+        {
+            "videos": SCREEN_VIDEOS,
+            "rotate": rotate,
+        },
+    )
+
+
 def menu_board(request, kind="featured"):
     """Fullscreen in-store menu for a portrait-mounted display."""
     kind = MENU_ALIASES.get(kind, kind)

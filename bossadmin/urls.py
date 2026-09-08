@@ -10,6 +10,7 @@ urlpatterns = [
     path("login/submit/", views.login_submit, name="login_submit"),
     path("logout/", views.logout_view, name="logout"),
     path("reservations/", views.reservations_list, name="reservations"),
+    path("reservations/feed/", views.reservations_feed, name="reservations_feed"),
     path(
         "reservations/<uuid:pk>/confirm/",
         views.reservation_confirm,
