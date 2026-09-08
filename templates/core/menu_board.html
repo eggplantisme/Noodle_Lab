@@ -85,6 +85,19 @@
               <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
               {% endif %}
               {% if item.tagline %}<p class="dish__tagline">{{ item.tagline }}</p>{% endif %}
+              {% if item.variants %}
+              <ul class="dish__variants">
+                {% for variant in item.variants %}
+                <li>
+                  {% if not forloop.first %}<span class="dish__variants-or">or</span>{% endif %}
+                  <span>{{ variant.name }}</span>
+                  {% if variant.vegan %}
+                  <img class="dish__vegan" src="{% static 'images/vegan.png' %}" alt="Vegan" title="Vegan" width="32" height="32">
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+              {% endif %}
               {% if item.includes %}
               <ul class="dish__includes">
                 {% for part in item.includes %}

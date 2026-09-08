@@ -668,6 +668,38 @@ body {
   overflow: hidden;
 }
 
+.dish__variants {
+  list-style: none;
+  margin: 0.08rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem 0.55rem;
+}
+
+.dish__variants li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  font-size: clamp(0.62rem, 1.9cqh, 0.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2a1f16;
+}
+
+.dish__variants-or {
+  margin-right: 0.12em;
+  font-weight: 600;
+  font-style: italic;
+  color: #8a7464;
+}
+
+.dish__variants .dish__vegan {
+  width: 1em;
+  height: 1em;
+  margin-bottom: 0;
+}
+
 .dish__includes {
   list-style: none;
   margin: 0.05rem 0 0;

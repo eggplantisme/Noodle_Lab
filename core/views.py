@@ -106,7 +106,11 @@ MENU_BOARDS = {
                     {"label": "5pc", "value": "5.80"},
                 ],
                 "image": "images/menu/Sides_Dumpling.png",
-                "tagline": "fried dumplings with chicken and soy protein filling",
+                "tagline": "fried dumplings with",
+                "variants": [
+                    {"name": "Chicken"},
+                    {"name": "Veggie", "vegan": True},
+                ],
             },
             {
                 "name": "Spring Rolls",
