@@ -9,7 +9,7 @@
   <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/menu-board.css' %}">
 </head>
-<body class="menu-board menu-board--{{ kind }}{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
+<body class="menu-board menu-board--{{ kind }} menu-board--{{ layout }}{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
   <div class="menu-board__stage">
     <div class="menu-board__canvas">
       <header class="menu-board__header">
@@ -43,6 +43,10 @@
                 <span>Photo soon</span>
               </div>
               {% endif %}
+            </div>
+            <div class="dish__body">
+              <h2 class="dish__name">{{ item.name }}</h2>
+              {% if item.name_zh %}<p class="dish__name-zh">{{ item.name_zh }}</p>{% endif %}
               {% if item.prices %}
               <p class="dish__price dish__price--multi">
                 {% for p in item.prices %}
@@ -55,12 +59,22 @@
               {% elif item.price %}
               <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
               {% endif %}
-            </div>
-            <div class="dish__body">
-              <h2 class="dish__name">{{ item.name }}</h2>
-              {% if item.name_zh %}<p class="dish__name-zh">{{ item.name_zh }}</p>{% endif %}
               {% if item.tagline %}<p class="dish__tagline">{{ item.tagline }}</p>{% endif %}
-              {% if item.includes %}
+              {% if item.shared %}
+              <div class="dish__shared" aria-label="{{ item.shared.label }}">
+                {% for group in item.shared.groups %}
+                <p class="dish__shared-group">
+                  <span class="dish__shared-group-name">{{ group.name }}</span>
+                  {% for part in group.items %}
+                  <span class="dish__chip">
+                    <span class="dish__chip-en">{{ part.en }}</span>
+                    <span class="dish__chip-zh">{{ part.zh }}</span>
+                  </span>
+                  {% endfor %}
+                </p>
+                {% endfor %}
+              </div>
+              {% elif item.includes %}
               <ul class="dish__includes">
                 {% for part in item.includes %}
                 <li>{{ part }}</li>
@@ -71,36 +85,48 @@
           </article>
           {% endfor %}
         </main>
-        {% if shared %}
-        <aside class="menu-board__shared" aria-label="{{ shared.label }}">
-          <p class="menu-board__shared-label">
-            {{ shared.label }}
-            {% if shared.label_zh %}<span>{{ shared.label_zh }}</span>{% endif %}
-          </p>
-          <div class="menu-board__shared-groups">
-            {% for group in shared.groups %}
-            <div class="menu-board__shared-group">
-              <p class="menu-board__shared-group-name">{{ group.name }}{% if group.name_zh %} · {{ group.name_zh }}{% endif %}</p>
-              <ul>
-                {% for part in group.items %}
-                <li>
-                  <span class="menu-board__shared-zh">{{ part.zh }}</span>
-                  <span class="menu-board__shared-en">{{ part.en }}</span>
-                </li>
-                {% endfor %}
-              </ul>
+        {% if shared_blocks %}
+        <div class="menu-board__shared-wrap">
+          {% for shared in shared_blocks %}
+          <aside class="menu-board__shared" aria-label="{{ shared.label }}">
+            <p class="menu-board__shared-label">
+              {{ shared.label }}
+              {% if shared.label_zh %}<span>{{ shared.label_zh }}</span>{% endif %}
+            </p>
+            <div class="menu-board__shared-groups">
+              {% for group in shared.groups %}
+              <div class="menu-board__shared-group">
+                <p class="menu-board__shared-group-name">{{ group.name }}{% if group.name_zh %} · {{ group.name_zh }}{% endif %}</p>
+                <ul>
+                  {% for part in group.items %}
+                  <li>
+                    <span class="menu-board__shared-en">{{ part.en }}</span>
+                    <span class="menu-board__shared-zh">{{ part.zh }}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endfor %}
             </div>
-            {% endfor %}
-          </div>
-        </aside>
+          </aside>
+          {% endfor %}
+        </div>
         {% endif %}
       </div>
 
       <footer class="menu-board__footer">
         <p>{{ footer_note }}</p>
+        <p class="menu-board__page">{{ page_index }} / {{ page_count }}</p>
         {% if hint %}<p class="menu-board__hint">{{ hint }}</p>{% endif %}
       </footer>
     </div>
   </div>
+  {% if cycle %}
+  <script>
+    setTimeout(function () {
+      window.location.href = "{{ next_url|escapejs }}";
+    }, 12000);
+  </script>
+  {% endif %}
 </body>
 </html>
