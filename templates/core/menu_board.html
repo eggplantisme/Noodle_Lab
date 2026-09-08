@@ -72,7 +72,6 @@
                 <img class="dish__vegan" src="{% static 'images/vegan.png' %}" alt="Vegan" title="Vegan" width="32" height="32">
                 {% endif %}
               </h2>
-              {% if item.name_zh %}<p class="dish__name-zh">{{ item.name_zh }}</p>{% endif %}
               {% if item.prices %}
               <p class="dish__price dish__price--multi">
                 {% for p in item.prices %}
@@ -86,21 +85,7 @@
               <p class="dish__price"><span class="dish__currency">€</span>{{ item.price }}</p>
               {% endif %}
               {% if item.tagline %}<p class="dish__tagline">{{ item.tagline }}</p>{% endif %}
-              {% if item.shared %}
-              <div class="dish__shared" aria-label="{{ item.shared.label }}">
-                {% for group in item.shared.groups %}
-                <p class="dish__shared-group">
-                  <span class="dish__shared-group-name">{{ group.name }}</span>
-                  {% for part in group.items %}
-                  <span class="dish__chip">
-                    <span class="dish__chip-en">{{ part.en }}</span>
-                    <span class="dish__chip-zh">{{ part.zh }}</span>
-                  </span>
-                  {% endfor %}
-                </p>
-                {% endfor %}
-              </div>
-              {% elif item.includes %}
+              {% if item.includes %}
               <ul class="dish__includes">
                 {% for part in item.includes %}
                 <li>{{ part }}</li>
@@ -109,7 +94,7 @@
               {% endif %}
               {% if item.heat %}
               <div class="dish__heat" aria-label="Choose heat">
-                <p class="dish__heat-label">Choose heat · 可选辣度</p>
+                <p class="dish__heat-label">Choose heat</p>
                 <ul>
                   {% for level in item.heat %}
                   <li>{{ level }}</li>
@@ -121,33 +106,6 @@
           </article>
           {% endfor %}
         </main>
-        {% if shared_blocks %}
-        <div class="menu-board__shared-wrap">
-          {% for shared in shared_blocks %}
-          <aside class="menu-board__shared" aria-label="{{ shared.label }}">
-            <p class="menu-board__shared-label">
-              {{ shared.label }}
-              {% if shared.label_zh %}<span>{{ shared.label_zh }}</span>{% endif %}
-            </p>
-            <div class="menu-board__shared-groups">
-              {% for group in shared.groups %}
-              <div class="menu-board__shared-group">
-                <p class="menu-board__shared-group-name">{{ group.name }}{% if group.name_zh %} · {{ group.name_zh }}{% endif %}</p>
-                <ul>
-                  {% for part in group.items %}
-                  <li>
-                    <span class="menu-board__shared-en">{{ part.en }}</span>
-                    <span class="menu-board__shared-zh">{{ part.zh }}</span>
-                  </li>
-                  {% endfor %}
-                </ul>
-              </div>
-              {% endfor %}
-            </div>
-          </aside>
-          {% endfor %}
-        </div>
-        {% endif %}
       </div>
 
       <footer class="menu-board__footer">

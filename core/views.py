@@ -3,58 +3,8 @@ from django.shortcuts import render
 from django.urls import reverse
 
 # In-store digital menus — edit items here. Use image=None / price=None until ready.
-SHARED_QIN = {
-    "label": "Every Qin bowl",
-    "label_zh": "秦面标配",
-    "groups": [
-        {
-            "name": "Sauce",
-            "name_zh": "酱汁",
-            "items": [
-                {"en": "Tomato", "zh": "番茄酱"},
-                {"en": "Doubanjiang", "zh": "豆瓣酱"},
-                {"en": "Base", "zh": "底味汁"},
-            ],
-        },
-        {
-            "name": "Garnish",
-            "name_zh": "配菜",
-            "items": [
-                {"en": "Coriander", "zh": "香菜"},
-                {"en": "Zha cai", "zh": "榨菜"},
-                {"en": "Pak Choi", "zh": "油菜"},
-            ],
-        },
-    ],
-}
-
-SHARED_CHUAN = {
-    "label": "Every Chuan bowl",
-    "label_zh": "川面标配",
-    "groups": [
-        {
-            "name": "Sauce",
-            "name_zh": "酱汁",
-            "items": [
-                {"en": "Doubanjiang", "zh": "豆瓣酱"},
-                {"en": "Base", "zh": "底味汁"},
-                {"en": "Chili oil", "zh": "辣椒油"},
-            ],
-        },
-        {
-            "name": "Garnish",
-            "name_zh": "配菜",
-            "items": [
-                {"en": "Coriander", "zh": "香菜"},
-                {"en": "Spring onion", "zh": "葱花"},
-                {"en": "Minced garlic", "zh": "蒜末"},
-                {"en": "Zha cai", "zh": "榨菜"},
-                {"en": "Pak Choi", "zh": "油菜"},
-                
-            ],
-        },
-    ],
-}
+GARNISH_QIN = "coriander, Asian pickles, pak choi"
+GARNISH_CHUAN = "coriander, spring onion, minced garlic, Asian pickles, pak choi"
 
 MENU_BOARDS = {
     "featured": {
@@ -68,16 +18,14 @@ MENU_BOARDS = {
                 "name_zh": "秦面牛肉",
                 "price": "16.90",
                 "image": "images/menu/Qin_Beef.png",
-                "tagline": "Slow-braised beef",
-                "shared": SHARED_QIN,
+                "tagline": f"Slow-braised beef, {GARNISH_QIN}",
             },
             {
                 "name": "Chuan Noodle \n with Wanza",
                 "name_zh": "川面碗杂",
                 "price": "16.90",
                 "image": "images/menu/Chuan_wanza.png",
-                "tagline": "Chickpea puree, pork and beef mince, chili oil",
-                "shared": SHARED_CHUAN,
+                "tagline": f"Chickpea puree, pork and beef mince, chili oil, {GARNISH_CHUAN}",
                 "tip": {
                     "kicker": ["Chef's", "Tip!"],
                     "lines": ["Extra", "Tomato sauce", "€0.50"],
@@ -102,16 +50,14 @@ MENU_BOARDS = {
                 "name_zh": "秦面猪肉",
                 "price": "16.90",
                 "image": "images/menu/Qin_Pork.png",
-                "tagline": "Tomato, slow-braised pork, hand-pulled noodles",
-                "shared": SHARED_QIN,
+                "tagline": f"Tomato, slow-braised pork, {GARNISH_QIN}",
             },
             {
                 "name": "Chuan Noodle \n with Tofu",
                 "name_zh": "川面豆腐香菇",
                 "price": "15.90",
                 "image": "images/menu/Chuan_Tofu.png",
-                "tagline": "Chili oil, tofu, shiitake mushrooms",
-                "shared": SHARED_CHUAN,
+                "tagline": f"Chili oil, tofu, shiitake mushrooms, {GARNISH_CHUAN}",
                 "vegan": True,
             },
             {
@@ -119,8 +65,7 @@ MENU_BOARDS = {
                 "name_zh": "川面茄子",
                 "price": "15.90",
                 "image": "images/menu/Chuan_Eggplant.png",
-                "tagline": "Chili oil, fried eggplant",
-                "shared": SHARED_CHUAN,
+                "tagline": f"Chili oil, fried eggplant, {GARNISH_CHUAN}",
                 "vegan": True,
             },
         ],
@@ -260,7 +205,6 @@ def menu_board(request, kind="featured"):
             "board_title": board["board_title"],
             "footer_note": board["footer_note"],
             "hint": board["hint"],
-            "shared_blocks": board.get("shareds") or ([board["shared"]] if board.get("shared") else []),
             "rotate": rotate,
             "page_index": page_index,
             "page_count": len(MENU_CYCLE),

@@ -271,7 +271,7 @@ body {
 
 .menu-board--duo .dish__tagline {
   font-size: clamp(0.62rem, 1.9cqh, 0.85rem);
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
 }
 
 .menu-board--duo .dish__chip-en {
@@ -280,24 +280,25 @@ body {
 
 .menu-board--trio .dish__body,
 .menu-board--trio .dish:nth-child(even) .dish__body {
+  align-content: center;
   padding: clamp(0.35rem, 1.4cqh, 0.7rem) clamp(0.55rem, 1.8cqw, 1.1rem);
 }
 
 .menu-board--trio .dish__name {
-  font-size: clamp(0.95rem, 3cqh, 1.35rem);
+  font-size: clamp(1.2rem, 3.8cqh, 1.7rem);
 }
 
 .menu-board--trio .dish__name-zh {
-  font-size: clamp(0.72rem, 2.2cqh, 0.95rem);
+  font-size: clamp(0.85rem, 2.6cqh, 1.15rem);
 }
 
 .menu-board--trio .dish__price {
-  font-size: clamp(0.95rem, 2.8cqh, 1.25rem);
+  font-size: clamp(1.2rem, 3.6cqh, 1.65rem);
 }
 
 .menu-board--trio .dish__tagline {
-  font-size: clamp(0.52rem, 1.5cqh, 0.68rem);
-  -webkit-line-clamp: 2;
+  font-size: clamp(0.7rem, 2.1cqh, 0.95rem);
+  -webkit-line-clamp: 4;
 }
 
 .menu-board--trio .dish__chip-en {
