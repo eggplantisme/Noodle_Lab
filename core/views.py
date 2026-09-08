@@ -58,7 +58,7 @@ SHARED_CHUAN = {
 
 MENU_BOARDS = {
     "featured": {
-        "board_title": "Qin & Chuan · Beef",
+        "board_title": "Qin & Chuan Noodles",
         "footer_note": "Hand-pulled noodles · Made to order",
         "hint": "Ask staff for mild or spicy",
         "layout": "duo",
@@ -68,90 +68,60 @@ MENU_BOARDS = {
                 "name_zh": "秦面牛肉",
                 "price": "16.90",
                 "image": "images/menu/Qin_Beef.png",
-                "tagline": "Tomato, slow-braised beef, hand-pulled noodles",
+                "tagline": "Slow-braised beef",
                 "shared": SHARED_QIN,
             },
             {
-                "name": "Chuan Noodle with Beef",
-                "name_zh": "川面牛肉",
-                "price": "16.90",
-                "image": "images/menu/Chuan_Beef.png",
-                "tagline": "Chili oil, slow-braised beef, hand-pulled noodles",
-                "shared": SHARED_CHUAN,
-            },
-        ],
-    },
-    "qin": {
-        "board_title": "Qin Noodles",
-        "footer_note": "Qin noodles · Tomato and slow toppings",
-        "hint": "Ask staff for mild or spicy",
-        "layout": "grid-2",
-        "shared": SHARED_QIN,
-        "items": [
-            {
-                "name": "Pork",
-                "name_zh": "猪肉",
-                "price": "16.90",
-                "image": "images/menu/Qin_Pork.png",
-                "tagline": "slow-braised pork",
-            },
-            {
-                "name": "Tofu & shiitake",
-                "name_zh": "豆腐香菇",
-                "price": "15.90",
-                "image": "images/menu/Qin_Tofu.png",
-                "tagline": "tofu, shiitake mushrooms",
-            },
-            {
-                "name": "Eggplant",
-                "name_zh": "茄子",
-                "price": "15.90",
-                "image": "images/menu/Qin_Eggplant.png",
-                "tagline": "fried eggplant",
-            },
-            {
-                "name": "Wanza",
-                "name_zh": "碗杂",
-                "price": "16.90",
-                "image": "images/menu/Qin_wanza.png",
-                "tagline": "chickpea puree, pork and beef mince, house bean sauce",
-            },
-        ],
-    },
-    "chuan": {
-        "board_title": "Chuan Noodles",
-        "footer_note": "Chuan noodles · Chili oil and heat",
-        "hint": "Ask staff for mild or spicy",
-        "layout": "grid-2",
-        "shared": SHARED_CHUAN,
-        "items": [
-            {
-                "name": "Pork",
-                "name_zh": "猪肉",
-                "price": "16.90",
-                "image": "images/menu/Chuan_Pork.png",
-                "tagline": "slow-braised pork",
-            },
-            {
-                "name": "Tofu & shiitake",
-                "name_zh": "豆腐香菇",
-                "price": "15.90",
-                "image": "images/menu/Chuan_Tofu.png",
-                "tagline": "tofu, shiitake mushrooms",
-            },
-            {
-                "name": "Eggplant",
-                "name_zh": "茄子",
-                "price": "15.90",
-                "image": "images/menu/Chuan_Eggplant.png",
-                "tagline": "fried eggplant",
-            },
-            {
-                "name": "Wanza",
-                "name_zh": "碗杂",
+                "name": "Chuan Noodle \n with Wanza",
+                "name_zh": "川面碗杂",
                 "price": "16.90",
                 "image": "images/menu/Chuan_wanza.png",
-                "tagline": "chickpea puree, pork and beef mince, house bean sauce",
+                "tagline": "Chickpea puree, pork and beef mince, chili oil",
+                "shared": SHARED_CHUAN,
+                "tip": {
+                    "kicker": ["Chef's", "Tip!"],
+                    "lines": ["Extra", "Tomato sauce", "€0.50"],
+                },
+                "heat": [
+                    "No Spice",
+                    "🌶️ Mild",
+                    "🌶️🌶️ Medium",
+                    "🌶️🌶️🌶️ Hot",
+                ],
+            },
+        ],
+    },
+    "mains": {
+        "board_title": "More Toppings",
+        "footer_note": "Hand-pulled noodles · Made to order",
+        "hint": "Ask staff for mild or spicy",
+        "layout": "trio",
+        "items": [
+            {
+                "name": "Qin Noodle \n with Pork",
+                "name_zh": "秦面猪肉",
+                "price": "16.90",
+                "image": "images/menu/Qin_Pork.png",
+                "tagline": "Tomato, slow-braised pork, hand-pulled noodles",
+                "shared": SHARED_QIN,
+            },
+            {
+                "name": "Chuan Noodle \n with Tofu",
+                "name_zh": "川面豆腐香菇",
+                "price": "15.90",
+                "image": "images/menu/Chuan_Tofu.png",
+                "tagline": "Chili oil, tofu, shiitake mushrooms",
+                "shared": SHARED_CHUAN,
+                "vegan": True,
+            },
+            {
+                "name": "Chuan Noodle \n with Eggplant",
+                "name_zh": "川面茄子",
+                "price": "15.90",
+                "image": "images/menu/Chuan_Eggplant.png",
+                "tagline": "Chili oil, fried eggplant",
+                "shared": SHARED_CHUAN,
+                "vegan": True,
             },
         ],
     },
@@ -167,6 +137,7 @@ MENU_BOARDS = {
                 "price": "4.90",
                 "image": "images/menu/Sides_Cucumber.png",
                 "tagline": "fresh cucumber slices with sesame sauce",
+                "vegan": True,
             },
             {
                 "name": "Gua Bao",
@@ -181,6 +152,7 @@ MENU_BOARDS = {
                 "price": "4.50",
                 "image": "images/menu/Sides_Kimuchi.png",
                 "tagline": "fermented Chinese cabbage, sour and spicy",
+                "vegan": True,
             },
             {
                 "name": "Dumplings",
@@ -199,6 +171,7 @@ MENU_BOARDS = {
                 ],
                 "image": "images/menu/Sides_chunjuan.png",
                 "tagline": "spring roll wrappers with vegetable filling",
+                "vegan": True,
             },
             {
                 "name": "Xiaolongbao",
@@ -217,6 +190,7 @@ MENU_BOARDS = {
                 ],
                 "image": "images/menu/Sides_naihuang.png",
                 "tagline": "steamed bun dough, custard filling",
+                "vegan": True,
             },
             {
                 "name": "Siu Mai",
@@ -238,8 +212,8 @@ MENU_BOARDS = {
     },
 }
 
-MENU_CYCLE = ("featured", "qin", "chuan", "sides")
-MENU_ALIASES = {"noodles": "featured"}
+MENU_CYCLE = ("featured", "mains", "sides")
+MENU_ALIASES = {"noodles": "featured", "qin": "mains", "chuan": "mains"}
 
 
 def home(request):

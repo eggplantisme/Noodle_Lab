@@ -155,20 +155,30 @@ body {
   padding: clamp(0.4rem, 1.1cqh, 0.75rem);
 }
 
-.menu-board--duo .menu-board__panel {
+.menu-board--duo .menu-board__panel,
+.menu-board--trio .menu-board__panel {
   grid-template-rows: minmax(0, 1fr);
 }
 
-.menu-board--duo .menu-board__grid {
+.menu-board--duo .menu-board__grid,
+.menu-board--trio .menu-board__grid {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
   grid-auto-rows: unset;
   gap: 0;
   padding: 0;
   overflow: visible;
 }
 
-.menu-board--duo .dish {
+.menu-board--duo .menu-board__grid {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.menu-board--trio .menu-board__grid {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.menu-board--duo .dish,
+.menu-board--trio .dish {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
@@ -179,12 +189,14 @@ body {
   border-bottom: 1px solid rgba(42, 31, 22, 0.08);
 }
 
-.menu-board--duo .dish:nth-child(even) {
+.menu-board--duo .dish:nth-child(even),
+.menu-board--trio .dish:nth-child(even) {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
   background: #fff8f1;
 }
 
-.menu-board--duo .dish__body {
+.menu-board--duo .dish__body,
+.menu-board--trio .dish__body {
   position: relative;
   z-index: 2;
   align-content: start;
@@ -194,7 +206,8 @@ body {
   background: transparent;
 }
 
-.menu-board--duo .dish:nth-child(even) .dish__body {
+.menu-board--duo .dish:nth-child(even) .dish__body,
+.menu-board--trio .dish:nth-child(even) .dish__body {
   order: -1;
   align-content: end;
   justify-items: start;
@@ -202,25 +215,30 @@ body {
   padding: clamp(0.55rem, 2cqh, 1rem) clamp(0.45rem, 1.4cqw, 0.9rem) clamp(0.85rem, 3.2cqh, 1.6rem) clamp(0.9rem, 3cqw, 1.8rem);
 }
 
-.menu-board--duo .dish:nth-child(even) .dish__shared-group {
+.menu-board--duo .dish:nth-child(even) .dish__shared-group,
+.menu-board--trio .dish:nth-child(even) .dish__shared-group {
   justify-content: flex-start;
 }
 
-.menu-board--duo .dish__shared-group {
+.menu-board--duo .dish__shared-group,
+.menu-board--trio .dish__shared-group {
   justify-content: flex-end;
 }
 
-.menu-board--duo .dish__media {
+.menu-board--duo .dish__media,
+.menu-board--trio .dish__media {
   overflow: visible;
   background: transparent;
   justify-items: start;
 }
 
-.menu-board--duo .dish:nth-child(even) .dish__media {
+.menu-board--duo .dish:nth-child(even) .dish__media,
+.menu-board--trio .dish:nth-child(even) .dish__media {
   justify-items: end;
 }
 
-.menu-board--duo .dish__img {
+.menu-board--duo .dish__img,
+.menu-board--trio .dish__img {
   width: 120%;
   max-width: none;
   height: auto;
@@ -228,11 +246,18 @@ body {
   object-fit: contain;
 }
 
+.menu-board--duo .dish:nth-child(even) .dish__img {
+  width: 148%;
+  position: relative;
+  left: 10%;
+}
+
 .menu-board--duo .dish__name {
   font-size: clamp(1.15rem, 3.8cqh, 1.75rem);
 }
 
-.menu-board--duo .dish:last-child {
+.menu-board--duo .dish:last-child,
+.menu-board--trio .dish:last-child {
   border-bottom: none;
 }
 
@@ -251,6 +276,47 @@ body {
 
 .menu-board--duo .dish__chip-en {
   font-size: clamp(0.58rem, 1.8cqh, 0.78rem);
+}
+
+.menu-board--trio .dish__body,
+.menu-board--trio .dish:nth-child(even) .dish__body {
+  padding: clamp(0.35rem, 1.4cqh, 0.7rem) clamp(0.55rem, 1.8cqw, 1.1rem);
+}
+
+.menu-board--trio .dish__name {
+  font-size: clamp(0.95rem, 3cqh, 1.35rem);
+}
+
+.menu-board--trio .dish__name-zh {
+  font-size: clamp(0.72rem, 2.2cqh, 0.95rem);
+}
+
+.menu-board--trio .dish__price {
+  font-size: clamp(0.95rem, 2.8cqh, 1.25rem);
+}
+
+.menu-board--trio .dish__tagline {
+  font-size: clamp(0.52rem, 1.5cqh, 0.68rem);
+  -webkit-line-clamp: 2;
+}
+
+.menu-board--trio .dish__chip-en {
+  font-size: clamp(0.48rem, 1.4cqh, 0.62rem);
+}
+
+.menu-board--trio .dish__img {
+  width: 108%;
+}
+
+.menu-board--trio .dish:nth-child(1) .dish__img {
+  width: 128%;
+  position: relative;
+  left: -8%;
+}
+
+.menu-board--trio .dish:nth-child(2) .dish__img,
+.menu-board--trio .dish:nth-child(3) .dish__img {
+  width: 92%;
 }
 
 .menu-board--grid-2 .menu-board__grid {
@@ -464,12 +530,122 @@ body {
 }
 
 .dish__name {
+  display: flex;
+  align-items: flex-end;
+  justify-content: inherit;
+  gap: 0.28em;
   margin: 0;
   font-size: clamp(0.85rem, 2.8cqh, 1.2rem);
   font-weight: 700;
   line-height: 1.1;
   color: #2a1f16;
+}
+
+.dish__name-text {
   white-space: pre-line;
+}
+
+.dish__vegan {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  object-fit: contain;
+  margin-bottom: 0.08em;
+}
+
+.dish__tip {
+  position: relative;
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 0.35rem;
+  padding-left: 1.7rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.dish__tip-oval {
+  display: grid;
+  justify-items: center;
+  gap: 0.02em;
+  margin: 0 0 0 0.85rem;
+  padding: 0.55em 1.15em 0.5em 1.35em;
+  background: #e31c23;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(0.62rem, 2cqh, 0.88rem);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  transform: rotate(11deg);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dish__tip-oval span:last-child {
+  margin-top: 0.08em;
+  font-size: 1.08em;
+}
+
+.dish__tip-burst {
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  z-index: 1;
+  width: clamp(3.1rem, 9cqh, 4.1rem);
+  height: clamp(3.1rem, 9cqh, 4.1rem);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.dish__tip-burst svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dish__tip-burst span {
+  position: relative;
+  z-index: 1;
+  color: #2558a6;
+  font-size: clamp(0.42rem, 1.35cqh, 0.56rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.dish__heat {
+  display: grid;
+  gap: 0.18rem;
+  margin-top: 0.15rem;
+}
+
+.dish__heat-label {
+  margin: 0;
+  font-size: clamp(0.5rem, 1.5cqh, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a7464;
+}
+
+.dish__heat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.08rem;
+}
+
+.dish__heat li {
+  font-size: clamp(0.62rem, 1.9cqh, 0.82rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #2a1f16;
 }
 
 .dish__name-zh {

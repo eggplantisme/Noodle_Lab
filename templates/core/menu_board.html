@@ -45,7 +45,33 @@
               {% endif %}
             </div>
             <div class="dish__body">
-              <h2 class="dish__name">{{ item.name }}</h2>
+              {% if item.tip %}
+              <aside class="dish__tip" aria-label="{{ item.tip.kicker|join:' ' }} {{ item.tip.lines|join:' ' }}">
+                <span class="dish__tip-burst">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <polygon
+                      fill="#fff"
+                      stroke="#2558a6"
+                      stroke-width="3.2"
+                      stroke-linejoin="round"
+                      points="50,3 57,20 72,8 68,26 90,22 76,36 97,42 78,50 97,58 76,64 90,78 68,74 72,92 57,80 50,97 43,80 28,92 32,74 10,78 24,64 3,58 22,50 3,42 24,36 10,22 32,26 28,8 43,20"
+                    />
+                  </svg>
+                  <span>{% for line in item.tip.kicker %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</span>
+                </span>
+                <p class="dish__tip-oval">
+                  {% for line in item.tip.lines %}
+                  <span>{{ line }}</span>
+                  {% endfor %}
+                </p>
+              </aside>
+              {% endif %}
+              <h2 class="dish__name">
+                <span class="dish__name-text">{{ item.name }}</span>
+                {% if item.vegan %}
+                <img class="dish__vegan" src="{% static 'images/vegan.png' %}" alt="Vegan" title="Vegan" width="32" height="32">
+                {% endif %}
+              </h2>
               {% if item.name_zh %}<p class="dish__name-zh">{{ item.name_zh }}</p>{% endif %}
               {% if item.prices %}
               <p class="dish__price dish__price--multi">
@@ -80,6 +106,16 @@
                 <li>{{ part }}</li>
                 {% endfor %}
               </ul>
+              {% endif %}
+              {% if item.heat %}
+              <div class="dish__heat" aria-label="Choose heat">
+                <p class="dish__heat-label">Choose heat · 可选辣度</p>
+                <ul>
+                  {% for level in item.heat %}
+                  <li>{{ level }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
               {% endif %}
             </div>
           </article>
