@@ -105,16 +105,6 @@
                 {% endfor %}
               </ul>
               {% endif %}
-              {% if item.heat %}
-              <div class="dish__heat" aria-label="Choose heat">
-                <p class="dish__heat-label">Choose heat</p>
-                <ul>
-                  {% for level in item.heat %}
-                  <li>{{ level }}</li>
-                  {% endfor %}
-                </ul>
-              </div>
-              {% endif %}
             </div>
           </article>
           {% endfor %}
@@ -122,9 +112,19 @@
       </div>
 
       <footer class="menu-board__footer">
-        <p>{{ footer_note }}</p>
-        <p class="menu-board__page">{{ page_index }} / {{ page_count }}</p>
-        {% if hint %}<p class="menu-board__hint">{{ hint }}</p>{% endif %}
+        {% if footer_note %}<p>{{ footer_note }}</p>{% endif %}
+        {% if heat %}
+        <div class="menu-board__heat" aria-label="Choose heat">
+          <p class="menu-board__heat-label">Choose heat</p>
+          <ul>
+            {% for level in heat %}
+            <li>{{ level }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% elif hint %}
+        <p class="menu-board__hint">{{ hint }}</p>
+        {% endif %}
       </footer>
     </div>
   </div>

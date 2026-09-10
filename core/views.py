@@ -3,69 +3,65 @@ from django.shortcuts import render
 from django.urls import reverse
 
 # In-store digital menus — edit items here. Use image=None / price=None until ready.
-GARNISH_QIN = "coriander, Asian pickles, pak choi"
-GARNISH_CHUAN = "coriander, spring onion, minced garlic, Asian pickles, pak choi"
+NOODLE_FOOTER = (
+    "Every bowl has signature sauce, tomato sauce, spring onion, minced garlic "
+    "and signature chili oil — coriander, Asian pickles, pak choi"
+)
+HEAT_LEVELS = [
+    "Chill",
+    "🌶️ Easy",
+    "🌶️🌶️ Brave",
+    "🌶️🌶️🌶️ Good Luck",
+]
 
 MENU_BOARDS = {
     "featured": {
-        "board_title": "Qin & Chuan Noodles",
-        "footer_note": "Hand-pulled noodles · Made to order",
-        "hint": "Ask staff for mild or spicy",
+        "board_title": "Hand-pulled Noodles",
         "layout": "duo",
+        "heat": HEAT_LEVELS,
         "items": [
             {
-                "name": "Qin Noodle \n with Beef",
-                "name_zh": "秦面牛肉",
+                "name": "Noodles \n with Beef",
+                "name_zh": "牛肉面",
                 "price": "16.90",
-                "image": "images/menu/Qin_Beef.png",
-                "tagline": f"Slow-braised beef, {GARNISH_QIN}",
+                "image": "images/menu/qc_beef.png",
+                "tagline": "Slow-braised beef",
             },
             {
-                "name": "Chuan Noodle \n with Wanza",
-                "name_zh": "川面碗杂",
+                "name": "Noodles \n with Wanza",
+                "name_zh": "碗杂面",
                 "price": "16.90",
-                "image": "images/menu/Chuan_wanza.png",
-                "tagline": f"Chickpea puree, pork and beef mince, chili oil, {GARNISH_CHUAN}",
-                "tip": {
-                    "kicker": ["Chef's", "Tip!"],
-                    "lines": ["Extra", "Tomato sauce", "€0.50"],
-                },
-                "heat": [
-                    "No Spice",
-                    "🌶️ Mild",
-                    "🌶️🌶️ Medium",
-                    "🌶️🌶️🌶️ Hot",
-                ],
+                "image": "images/menu/qc_wanza.png",
+                "tagline": "Chickpea puree, pork and beef mince",
             },
         ],
     },
     "mains": {
         "board_title": "More Toppings",
-        "footer_note": "Hand-pulled noodles · Made to order",
-        "hint": "Ask staff for mild or spicy",
+        "footer_note": NOODLE_FOOTER,
         "layout": "trio",
         "items": [
             {
-                "name": "Qin Noodle \n with Pork",
-                "name_zh": "秦面猪肉",
+                "name": "Noodles \n with Pork",
+                "name_zh": "猪肉面",
                 "price": "16.90",
-                "image": "images/menu/Qin_Pork.png",
-                "tagline": f"Tomato, slow-braised pork, {GARNISH_QIN}",
+                "image": "images/menu/qc_pork.png",
+                "tagline": "Slow-braised pork",
             },
             {
-                "name": "Chuan Noodle \n with Tofu",
-                "name_zh": "川面豆腐香菇",
+                "name": "Noodles \n with Tofu",
+                "name_zh": "豆腐香菇面",
                 "price": "15.90",
-                "image": "images/menu/Chuan_Tofu.png",
-                "tagline": f"Chili oil, tofu, shiitake mushrooms, {GARNISH_CHUAN}",
+                "image": "images/menu/qc_tofu.png",
+                "tagline": "Tofu, shiitake mushrooms",
                 "vegan": True,
             },
             {
-                "name": "Chuan Noodle \n with Eggplant",
-                "name_zh": "川面茄子",
+                "name": "Noodles \n with Eggplant",
+                "name_zh": "茄子面",
                 "price": "15.90",
-                "image": "images/menu/Chuan_Eggplant.png",
-                "tagline": f"Chili oil, fried eggplant, {GARNISH_CHUAN}",
+                "image": "images/menu/qc_eggplant.png",
+                "tagline": "Fried eggplant",
                 "vegan": True,
             },
         ],
@@ -226,8 +222,9 @@ def menu_board(request, kind="featured"):
             "layout": board.get("layout", "grid-2"),
             "items": board["items"],
             "board_title": board["board_title"],
-            "footer_note": board["footer_note"],
-            "hint": board["hint"],
+            "footer_note": board.get("footer_note"),
+            "hint": board.get("hint"),
+            "heat": board.get("heat"),
             "rotate": rotate,
             "page_index": page_index,
             "page_count": len(MENU_CYCLE),

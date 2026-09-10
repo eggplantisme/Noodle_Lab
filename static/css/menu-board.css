@@ -253,7 +253,7 @@ body {
 }
 
 .menu-board--duo .dish__name {
-  font-size: clamp(1.15rem, 3.8cqh, 1.75rem);
+  font-size: clamp(1.55rem, 5.4cqh, 2.4rem);
 }
 
 .menu-board--duo .dish:last-child,
@@ -266,11 +266,11 @@ body {
 }
 
 .menu-board--duo .dish__price {
-  font-size: clamp(1.15rem, 3.6cqh, 1.65rem);
+  font-size: clamp(1.35rem, 4.2cqh, 1.95rem);
 }
 
 .menu-board--duo .dish__tagline {
-  font-size: clamp(0.62rem, 1.9cqh, 0.85rem);
+  font-size: clamp(0.78rem, 2.4cqh, 1.05rem);
   -webkit-line-clamp: 4;
 }
 
@@ -285,7 +285,7 @@ body {
 }
 
 .menu-board--trio .dish__name {
-  font-size: clamp(1.2rem, 3.8cqh, 1.7rem);
+  font-size: clamp(1.5rem, 5cqh, 2.2rem);
 }
 
 .menu-board--trio .dish__name-zh {
@@ -293,11 +293,11 @@ body {
 }
 
 .menu-board--trio .dish__price {
-  font-size: clamp(1.2rem, 3.6cqh, 1.65rem);
+  font-size: clamp(1.35rem, 4.2cqh, 1.95rem);
 }
 
 .menu-board--trio .dish__tagline {
-  font-size: clamp(0.7rem, 2.1cqh, 0.95rem);
+  font-size: clamp(0.85rem, 2.6cqh, 1.15rem);
   -webkit-line-clamp: 4;
 }
 
@@ -619,34 +619,48 @@ body {
   text-align: center;
 }
 
-.dish__heat {
-  display: grid;
-  gap: 0.18rem;
-  margin-top: 0.15rem;
+.menu-board__heat {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.45rem, 1.4cqw, 0.9rem);
+  min-width: 0;
 }
 
-.dish__heat-label {
+.menu-board__footer:has(> :only-child) .menu-board__heat {
+  justify-content: center;
+}
+
+.menu-board__heat-label {
   margin: 0;
-  font-size: clamp(0.5rem, 1.5cqh, 0.68rem);
+  flex-shrink: 0;
+  font-size: clamp(0.58rem, 1.8cqh, 0.78rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8a7464;
+  color: var(--mb-accent);
 }
 
-.dish__heat ul {
+.menu-board__heat ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.08rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
-.dish__heat li {
-  font-size: clamp(0.62rem, 1.9cqh, 0.82rem);
-  font-weight: 600;
+.menu-board__heat li {
+  padding: 0 clamp(0.55rem, 1.6cqw, 0.95rem);
+  font-size: clamp(0.78rem, 2.4cqh, 1.05rem);
+  font-weight: 700;
   line-height: 1.2;
-  color: #2a1f16;
+  white-space: nowrap;
+  color: var(--mb-ink);
+}
+
+.menu-board__heat li + li {
+  border-left: 1px solid rgba(244, 235, 227, 0.32);
 }
 
 .dish__name-zh {
@@ -772,7 +786,7 @@ body {
 .menu-board__footer {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
   min-height: 0;
   border-top: 1px solid var(--mb-line);
@@ -781,14 +795,15 @@ body {
   font-size: clamp(0.65rem, 2.2cqh, 0.9rem);
 }
 
-.menu-board__page {
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+.menu-board__footer:has(> :only-child) {
+  justify-content: center;
 }
 
 .menu-board__footer p {
   margin: 0;
+  max-width: 58em;
+  text-align: center;
+  line-height: 1.35;
 }
 
 .menu-board__hint {
