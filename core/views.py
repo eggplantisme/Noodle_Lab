@@ -175,8 +175,10 @@ def _menu_rotate(request):
 
 
 SCREEN_VIDEOS = (
+    "video/Screen 5.mp4",
     "video/screen-1.mp4",
-    "video/screen-2.mp4",
+    # "video/screen-2.mp4",
+    "video/Screen 3.mp4",
 )
 
 
