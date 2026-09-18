@@ -819,6 +819,35 @@ body:has(.hero--signature) .feature-row:first-of-type {
   font-size: 1.02rem;
 }
 
+.feature-row__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.partner-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  text-decoration: none;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.partner-badge:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  opacity: 0.88;
+}
+
+.partner-badge--ubereats img {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+  border-radius: 0.45rem;
+}
+
 @media (max-width: 880px) {
   .feature-row,
   .feature-row--flip {

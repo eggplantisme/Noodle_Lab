@@ -35,9 +35,7 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="is-active"{% endif %}>Home</a>
-        {% comment %} Temporarily disabled: reservations
-        <a href="{% url 'reservations:reserve' %}" {% if request.resolver_match.namespace == 'reservations' %}class="is-active"{% endif %}>Reserve</a>
-        {% endcomment %}
+        <a href="https://app.crossbite.eu/reserve?store=qin-chuan-1bhm" target="_blank" rel="noopener noreferrer">Reserve</a>
         {% comment %} Temporarily disabled: shop / basket
         <a href="{% url 'shop:list' %}" {% if request.resolver_match.namespace == 'shop' %}class="is-active"{% endif %}>Shop</a>
         <a href="{% url 'shop:cart' %}" class="nav__cart{% if request.resolver_match.url_name == 'cart' %} is-active{% endif %}">

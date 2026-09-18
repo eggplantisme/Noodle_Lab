@@ -45,12 +45,12 @@
         Hand-pulled noodles, made bowl by bowl — finished with chili oil, slow broth,
         and toppings from Xi'an-inspired kitchens.
       </p>
-      {% comment %} Temporarily disabled: reservations / shop
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{% url 'reservations:reserve' %}">Book a table</a>
+        <a class="btn btn--primary" href="https://app.crossbite.eu/reserve?store=qin-chuan-1bhm" target="_blank" rel="noopener noreferrer">Book a table</a>
+        {% comment %} Temporarily disabled: shop / basket
         <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order noodles</a>
+        {% endcomment %}
       </div>
-      {% endcomment %}
     </div>
   </div>
 
@@ -124,6 +124,22 @@
       Order for pickup or delivery — the same careful bowls, chili oils, and noodle kits,
       ready when you are across Eindhoven.
     </p>
+    <div class="feature-row__partners">
+      <a
+        class="partner-badge partner-badge--ubereats"
+        href="https://www.ubereats.com/store/qin-chuan/3nA86eoCQiSsBysNQu9aXA?utm_source=menu-maker"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Order on Uber Eats"
+      >
+        <img
+          src="{% static 'images/partners/ubereats-favicon.png' %}"
+          alt=""
+          width="32"
+          height="32"
+        >
+      </a>
+    </div>
     {% comment %} Temporarily disabled: shop / basket
     <a class="btn btn--ghost" href="{% url 'shop:list' %}">Order from the shop</a>
     {% endcomment %}
