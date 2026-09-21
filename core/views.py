@@ -196,6 +196,19 @@ def video_board(request):
     )
 
 
+def how_board(request):
+    """Fullscreen in-store how-to-order display."""
+    rotate = _menu_rotate(request)
+    return render(
+        request,
+        "core/how_board.html",
+        {
+            "rotate": rotate,
+            "board_title": "Tips",
+        },
+    )
+
+
 def menu_board(request, kind="featured"):
     """Fullscreen in-store menu for a portrait-mounted display."""
     kind = MENU_ALIASES.get(kind, kind)

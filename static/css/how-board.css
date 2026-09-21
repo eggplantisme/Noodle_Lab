@@ -1,0 +1,207 @@
+/* QinChuan — three-step ordering guide */
+
+.how-board {
+  --how-ink: #16324d;
+  --how-muted: #716457;
+  --how-paper: #fffaf3;
+  --how-accent: #e8913a;
+}
+
+.how-board .menu-board__canvas {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.how-board .menu-board__header {
+  align-items: center;
+}
+
+.how-board .menu-board__tagline {
+  white-space: normal;
+  text-align: right;
+}
+
+.how-board .how-board__panel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  background: #f7f0e6;
+}
+
+.how-board__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8cqw;
+  min-height: 0;
+  margin: 0;
+  padding: 3cqh 1.8cqw;
+}
+
+.how-step {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 2cqh;
+  min-width: 0;
+  min-height: 0;
+  padding: 3cqh 1.2cqw 4.2cqh;
+  border: 1px solid #e7dacb;
+  border-radius: 1.8cqw;
+  background: var(--how-paper);
+  color: var(--how-ink);
+  text-align: center;
+}
+
+/* Emphasize ordering */
+.how-step--scan {
+  background: #fbe8d1;
+  border-color: #e9be8c;
+}
+
+/* Connect the three steps */
+.how-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -1.15cqw;
+  width: 0.75cqw;
+  height: 0.75cqw;
+  border-top: 2px solid #b77a43;
+  border-right: 2px solid #b77a43;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.how-step__num {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 2.2em;
+  height: 2.2em;
+  border: 1px solid #dfc7ad;
+  border-radius: 50%;
+  background: #f5e9da;
+  color: var(--how-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(18px, 3.4cqmin, 56px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.how-step--scan .how-step__num {
+  border-color: var(--how-accent);
+  background: var(--how-accent);
+}
+
+.how-step__visual {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.how-step__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 40cqh;
+}
+
+.how-step__copy {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1.1cqh;
+  width: 100%;
+  min-width: 0;
+}
+
+.how-step__title {
+  margin: 0;
+  color: var(--how-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 4.6cqw, 120px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.how-step__description {
+  max-width: 100%;
+  margin: 0;
+  color: var(--how-muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(15px, 1.38cqw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Portrait display, including a rotated canvas */
+@container board (max-aspect-ratio: 1/1) {
+  .how-board__steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 2.2cqh;
+    padding: 2.2cqh 3cqw;
+  }
+
+  .how-step {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 3cqw;
+    padding: 2cqh 4cqw;
+    border-radius: 3cqw;
+    text-align: left;
+  }
+
+  .how-step__num {
+    position: absolute;
+    top: 1.2cqh;
+    left: 2cqw;
+    font-size: clamp(16px, 3.2cqw, 44px);
+  }
+
+  .how-step__visual {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 2cqh;
+  }
+
+  .how-step__icon {
+    max-height: 19cqh;
+  }
+
+  .how-step__copy {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    gap: 1cqh;
+    justify-items: start;
+  }
+
+  .how-step__title {
+    font-size: clamp(26px, 7.4cqw, 120px);
+  }
+
+  .how-step__description {
+    margin: 0;
+    font-size: clamp(15px, 3.1cqw, 38px);
+  }
+
+  .how-step:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -1.45cqh;
+    left: 50%;
+    width: 0.8cqh;
+    height: 0.8cqh;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}

@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>QinChuan · How to order</title>
+  <link rel="icon" href="{% static 'logo/Logo_QinChuan.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/menu-board.css' %}">
+  <link rel="stylesheet" href="{% static 'css/how-board.css' %}">
+</head>
+<body class="menu-board how-board{% if rotate %} menu-board--rotate-{{ rotate }}{% endif %}">
+  <div class="menu-board__stage">
+    <div class="menu-board__canvas">
+      <header class="menu-board__header">
+        <div class="menu-board__brand">
+          <img
+            class="menu-board__logo"
+            src="{% static 'logo/Logo_QinChuan.svg' %}"
+            alt=""
+            width="72"
+            height="57"
+          >
+          <div class="menu-board__brand-text">
+            <p class="menu-board__eyebrow">Hand-pulled noodles · Eindhoven</p>
+            <h1>QIN CHUAN</h1>
+          </div>
+        </div>
+        <p class="menu-board__tagline">
+          {{ board_title|default:"How to order" }}
+        </p>
+      </header>
+
+      <main class="menu-board__panel how-board__panel">
+        <ol class="how-board__steps" aria-label="How to order">
+          <li class="how-step">
+            <span class="how-step__num" aria-hidden="true">01</span>
+
+            <div class="how-step__visual">
+              <svg
+                class="how-step__icon"
+                viewBox="0 0 240 200"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="120" cy="98" r="78" fill="#f3e6d4" stroke="none"/>
+                <!-- Table -->
+                <rect x="66" y="81" width="108" height="13" rx="6" fill="#fffaf3"/>
+                <path d="M120 95v65m-24 0h48"/>
+                <!-- Left chair -->
+                <path d="M32 82v49h43m-37 0v30m31-30v30"/>
+                <path d="M32 112h35a8 8 0 0 1 8 8v11"/>
+                <!-- Right chair -->
+                <path d="M208 82v49h-43m37 0v30m-31-30v30"/>
+                <path d="M208 112h-35a8 8 0 0 0-8 8v11"/>
+                <!-- Table vase -->
+                <path d="M111 65h18l-3 16h-12z" fill="#e8913a"/>
+                <path d="M120 64V45m0 12c-13 0-17-7-17-13 11 0 17 5 17 13"/>
+                <path d="M120 51c0-10 7-16 17-16 0 10-7 16-17 16"/>
+              </svg>
+            </div>
+
+            <div class="how-step__copy">
+              <h2 class="how-step__title">Take a seat</h2>
+              <p class="how-step__description">Get comfortable</p>
+            </div>
+          </li>
+
+          <li class="how-step how-step--scan">
+            <span class="how-step__num" aria-hidden="true">02</span>
+
+            <div class="how-step__visual">
+              <svg
+                class="how-step__icon"
+                viewBox="0 0 240 200"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="120" cy="98" r="78" fill="#f4d5ae" stroke="none"/>
+                <!-- Table sign -->
+                <path d="M38 149 53 61h72l15 88z" fill="#fffaf3"/>
+                <path d="M29 150h125"/>
+                <!-- Decorative QR symbol -->
+                <g stroke-width="4">
+                  <path d="M65 79h17v17H65zm28 0h17v17H93zM65 107h17v17H65z"/>
+                  <path d="M95 108h14v7H99v11h12"/>
+                </g>
+                <!-- Phone -->
+                <rect x="135" y="36" width="69" height="130" rx="13" fill="#fffaf3"/>
+                <path d="M158 47h23m-21 107h19" stroke-width="4"/>
+                <!-- Camera viewfinder -->
+                <path
+                  d="M147 79V68h11m23 0h11v11m0 34v11h-11m-23 0h-11v-11"
+                  stroke="#bd6426"
+                  stroke-width="4"
+                />
+                <path d="m157 96 9 9 16-19" stroke="#bd6426"/>
+              </svg>
+            </div>
+
+            <div class="how-step__copy">
+              <h2 class="how-step__title">Scan &amp; order</h2>
+              <p class="how-step__description">Scan the QR code at your table</p>
+            </div>
+          </li>
+
+          <li class="how-step how-step--mix">
+            <span class="how-step__num" aria-hidden="true">03</span>
+
+            <div class="how-step__visual">
+              <svg
+                class="how-step__icon"
+                viewBox="0 0 240 200"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="120" cy="98" r="78" fill="#f3e6d4" stroke="none"/>
+                <!-- Lifted noodles -->
+                <path
+                  d="M119 57c-17 18 15 22-2 40s12 18 5 29
+                     M132 54c-17 19 15 24-2 41s12 19 5 31
+                     M145 51c-16 20 15 26-2 43s12 20 5 31"
+                  stroke="#d57b29"
+                />
+                <!-- Chopsticks -->
+                <path d="m109 54 91-27m-86 36 88-25"/>
+                <!-- Bowl -->
+                <path d="M49 119h142c-6 34-30 53-71 53s-65-19-71-53Z" fill="#fffaf3"/>
+                <ellipse cx="120" cy="118" rx="71" ry="13" fill="#fffaf3"/>
+                <path
+                  d="M70 118c11-13 19 12 31 0s20 12 32 0 20 12 35 0"
+                  stroke="#d57b29"
+                  stroke-width="4"
+                />
+                <path d="M99 173v6h42v-6"/>
+                <path d="M82 144c10 9 23 13 38 13" stroke-width="4"/>
+                <!-- Small sparkle -->
+                <path d="M55 59v16m-8-8h16" stroke="#d57b29" stroke-width="4"/>
+              </svg>
+            </div>
+
+            <div class="how-step__copy">
+              <h2 class="how-step__title">Mix &amp; enjoy</h2>
+              <p class="how-step__description">Mix your noodles well, then dig in</p>
+            </div>
+          </li>
+        </ol>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

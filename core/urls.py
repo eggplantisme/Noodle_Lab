@@ -12,4 +12,5 @@ urlpatterns = [
     path("menu/noodles/", views.menu_board, {"kind": "featured"}, name="menu_board_noodles"),
     path("menu/sides/", views.menu_board, {"kind": "sides"}, name="menu_board_sides"),
     path("screen/", views.video_board, name="video_board"),
+    path("screen/order/", views.how_board, name="how_board"),
 ]
