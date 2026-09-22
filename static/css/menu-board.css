@@ -130,11 +130,12 @@ body {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .menu-board__tagline {
   margin: 0;
-  font-size: clamp(0.95rem, 3.8cqh, 1.5rem);
+  font-size: clamp(0.7rem, 2.5cqh, 1.12rem);
   font-weight: 600;
   color: var(--mb-ink-muted);
   white-space: nowrap;
@@ -638,7 +639,7 @@ body {
 .menu-board__heat-label {
   margin: 0;
   flex-shrink: 0;
-  font-size: clamp(0.58rem, 1.8cqh, 0.78rem);
+  font-size: clamp(0.48rem, 1.4cqh, 0.64rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -655,8 +656,8 @@ body {
 }
 
 .menu-board__heat li {
-  padding: 0 clamp(0.55rem, 1.6cqw, 0.95rem);
-  font-size: clamp(0.78rem, 2.4cqh, 1.05rem);
+  padding: 0 clamp(0.45rem, 1.3cqw, 0.8rem);
+  font-size: clamp(0.62rem, 1.9cqh, 0.85rem);
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
