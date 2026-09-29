@@ -119,15 +119,6 @@ MENU_BOARDS = {
                 "vegan": True,
             },
             {
-                "name": "Xiaolongbao",
-                "name_zh": "小笼包",
-                "prices": [
-                    {"label": "4pc", "value": "5.80"},
-                ],
-                "image": "images/menu/Sides_xiaolongbao.png",
-                "tagline": "steamed pork soup dumplings with spring onion and ginger",
-            },
-            {
                 "name": "Custard Bun",
                 "name_zh": "奶黄包",
                 "prices": [
@@ -136,15 +127,6 @@ MENU_BOARDS = {
                 "image": "images/menu/Sides_naihuang.png",
                 "tagline": "steamed bun dough, custard filling",
                 "vegan": True,
-            },
-            {
-                "name": "Siu Mai",
-                "name_zh": "烧卖",
-                "prices": [
-                    {"label": "4pc", "value": "5.80"},
-                ],
-                "image": "images/menu/Sides_siumai.png",
-                "tagline": "pork and prawn siu mai with shiitake and water chestnut",
             },
             {
                 "name": "Fried Chicken",
